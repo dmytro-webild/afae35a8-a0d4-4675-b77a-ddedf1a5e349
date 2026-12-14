@@ -21,8 +21,8 @@ export default function HomePage() {
             text: "Call Now",
             href: "tel:3057754516"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg?_wi=1"
-          imageAlt="Professional electrician working on high-voltage electrical switchboard panel"
+          imageSrc="https://img.b2bpic.net/free-photo/male-architect-looking-white-paper-clipboard_23-2147842933.jpg"
+          imageAlt="Male architect looking at white paper on clipboard"
           introDelay={0.5}
         />
       </div>
@@ -40,8 +40,8 @@ export default function HomePage() {
                 "Interior and exterior lighting",
                 "Code compliant installation"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg?_wi=1",
-              imageAlt: "Male electrician in uniform working in a switchboard Electricity",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-architect-looking-white-paper-clipboard_23-2147842933.jpg",
+              imageAlt: "Male architect looking at white paper on clipboard",
               href: "#contact"
             },
             {
@@ -52,8 +52,8 @@ export default function HomePage() {
                 "Fault location and repair",
                 "Emergency electrical response"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-adjusts-switchboard-tool-work-cable-connection_169016-68424.jpg?_wi=1",
-              imageAlt: "Electrician adjusts switchboard tool work cable connection",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-working-switchboard-with-electrical-connection-cable-copy-space_169016-52810.jpg",
+              imageAlt: "Electrician working in switchboard with electrical connection cable copy space",
               href: "#contact"
             },
             {
@@ -64,8 +64,8 @@ export default function HomePage() {
                 "Commercial and residential",
                 "Permit compliance inspection"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-working-with-drill_23-2149366711.jpg?_wi=1",
-              imageAlt: "Medium shot man working with drill",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-working-panel-wiring-installation-tool-hand_169016-68226.jpg",
+              imageAlt: "Electrician working in panel wiring installation tool in hand",
               href: "#contact"
             },
             {
@@ -76,8 +76,8 @@ export default function HomePage() {
                 "EV charger installation",
                 "Surge protection systems"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/view-tiny-music-boxes-collection_23-2150545634.jpg",
-              imageAlt: "View of tiny music boxes collection",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-switchboard-male-electrician-overalls-working-with-electricity_169016-66706.jpg",
+              imageAlt: "Male electrician working in switchboard male electrician in overalls working with electricity",
               href: "#contact"
             }
           ]}
@@ -95,20 +95,20 @@ export default function HomePage() {
           items={[
             {
               title: "Emergency Electrical & Rapid Dispatch",
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-adjusts-switchboard-tool-work-cable-connection_169016-68424.jpg?_wi=1",
-              imageAlt: "Electrician adjusting switchboard tool and cable connection",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-working-switchboard-with-electrical-connection-cable-copy-space_169016-52810.jpg",
+              imageAlt: "Electrician working in switchboard with electrical connection cable copy space",
               href: "#contact"
             },
             {
               title: "Commercial Lighting Upgrade",
-              imageSrc: "https://img.b2bpic.net/free-photo/crescent-masjid-mountain-marbles-light-tourists_1142-1056.jpg",
-              imageAlt: "crescent masjid mountain marbles light tourists",
+              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-perspective-waiting-room_122409-38.jpg",
+              imageAlt: "Low angle perspective of waiting room",
               href: "#contact"
             },
             {
               title: "Industrial Distribution Panel",
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg?_wi=1",
-              imageAlt: "Male electrician working in electrical panel male electrician in overalls",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses-installation-connection-electrical-equipment-close-up_169016-5074.jpg",
+              imageAlt: "Man, an electrical technician working in a switchboard with fuses. Installation and connection of electrical equipment. ",
               href: "#contact"
             },
             {
@@ -178,15 +178,15 @@ export default function HomePage() {
               name: "Liam Turner",
               role: "Facility Director",
               quote: "Solid technical work on our distribution panels. High Power Electric is our go-to team in South Florida.",
-              imageSrc: "https://img.b2bpic.net/free-photo/worker-uniform-against-backdrop-agri-buildings_146671-19124.jpg",
-              imageAlt: "worker in uniform against the backdrop agri buildings"
+              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-switchboard-with-fuses_169016-53958.jpg",
+              imageAlt: "Male electrician working in a switchboard with fuses"
             },
             {
               name: "Olivia Patel",
               role: "Residential Client",
               quote: "Excellent service on our dedicated circuit installation. Clean work, prompt timing, and very reliable.",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-candid-girl-watching-videos-laptop-enjoying-movie-eating-front-laptop_1258-281996.jpg",
-              imageAlt: "Portrait of young candid girl watching videos on laptop enjoying movie and eating in front of laptop"
+              imageSrc: "https://img.b2bpic.net/free-photo/mature-male-factory-engineer-female-worker-talking-plant-floor-control-board-machine_74855-16413.jpg",
+              imageAlt: "Mature male factory engineer and female worker talking on plant floor at control board of machine"
             }
           ]}
         />
@@ -237,16 +237,16 @@ export default function HomePage() {
           successText="Thank you. We will reply with an estimate."
           images={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg?_wi=2",
-              imageAlt: "Electrician working on electrical switchboard"
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-engineer-uses-tablet-beside-open-switchboard-schematic-screen_169016-71443.jpg",
+              imageAlt: "Woman engineer uses tablet beside open switchboard schematic screen"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg?_wi=2",
-              imageAlt: "Man an electrical technician working in a switchboard with fuses"
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-experienced-carpenter-his-younger-employee_329181-15633.jpg",
+              imageAlt: "Close up on experienced carpenter and his younger employee"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66391.jpg?_wi=2",
-              imageAlt: "A male electrician works in a switchboard in overalls against the backdrop of emergency lighting"
+              imageSrc: "https://img.b2bpic.net/free-photo/female-electrical-engineer-checking-power-system-diagram-near-switchboard-professional-inspection_169016-72348.jpg",
+              imageAlt: "Female electrical engineer checking power system diagram near switchboard professional inspection"
             }
           ]}
           sendingText="Sending request..."
