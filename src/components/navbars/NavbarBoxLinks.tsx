@@ -55,8 +55,8 @@ const NavbarBoxLinks = ({
       >
         <div className="flex w-full max-w-[68rem] items-center justify-between gap-[clamp(0.75rem,1.6vw,1.5rem)] rounded-[var(--radius)] bg-deep/90 p-[0.5rem] pl-[1.25rem] pr-[0.75rem] text-deep-foreground shadow-2xl backdrop-blur-[24px] border border-white/10 lg:p-[0.875rem] lg:pl-[1.5rem]">
           <a href="/" className="flex min-w-0 shrink-0 items-center gap-[0.75rem]" aria-label={brand}>
-            <div className="flex items-center rounded-md bg-white px-2.5 py-1 shadow-sm border border-white/20 transition-transform duration-300 hover:scale-[1.02]">
-              <BrandLogo className="h-[2.2rem] w-auto max-w-[13rem]" />
+            <div className="flex items-center rounded-md overflow-hidden transition-transform duration-300 hover:scale-[1.02]">
+              <BrandLogo className="h-[2.4rem] sm:h-[2.8rem] w-auto max-w-[14rem]" />
             </div>
           </a>
 

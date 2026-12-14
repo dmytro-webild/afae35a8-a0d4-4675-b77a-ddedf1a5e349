@@ -58,8 +58,8 @@ const NameWipeLoader = ({ name, onComplete, className }: NameWipeLoaderProps) =>
       <div data-panel aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center bg-[#0B0F19] px-5 text-white">
         <div className="overflow-hidden max-w-[90vw] text-center">
           <div data-name className="flex flex-col items-center justify-center gap-4 py-2">
-            <div className="rounded-2xl bg-white px-8 py-5 shadow-2xl border border-white/20">
-              <BrandLogo className="h-14 sm:h-20 md:h-24 w-auto max-w-[85vw]" />
+            <div className="rounded-2xl overflow-hidden py-2 px-4">
+              <BrandLogo className="h-16 sm:h-24 md:h-28 w-auto max-w-[85vw]" />
             </div>
             <span className="block text-xs sm:text-sm font-mono tracking-[0.25em] text-white/90 font-semibold uppercase">
               SERVICES GROUP • EST. 1991 • LIC #EC13006261
