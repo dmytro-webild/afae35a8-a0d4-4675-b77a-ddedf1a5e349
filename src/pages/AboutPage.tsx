@@ -26,8 +26,8 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 my-12 items-stretch">
           <Reveal variant="fade" className="kit-card bg-card rounded-[var(--radius-card)] overflow-hidden border border-border shadow-xs flex items-center justify-center">
             <Media
-              src="https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg"
-              alt="Male electrician working on an electrical switchboard"
+              src="https://img.b2bpic.net/free-photo/panning-shot-armed-forces-headquarters-used-tracking-rockets_482257-124822.jpg"
+              alt="Panning shot of armed forces headquarters used for tracking rockets"
               className="w-full h-full min-h-[380px] object-cover"
             />
           </Reveal>
