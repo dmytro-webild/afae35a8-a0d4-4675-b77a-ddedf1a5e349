@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+"use client";
+
+import { useId } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
-import Media, { MotionMedia } from "@/components/kit/Media";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -12,7 +13,9 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 type Photo = { imageSrc: string; imageAlt?: string };
 
 type ContactColumnWindowProps = {
+  label?: string;
   title?: string;
+  description?: string;
   submitText?: string;
   successText?: string;
   sendingText?: string;
@@ -24,135 +27,188 @@ type ContactColumnWindowProps = {
 };
 
 const defaults: Photo[] = [
-  { imageSrc: "https://images.pexels.com/photos/4254168/pexels-photo-4254168.jpeg?auto=compress&cs=tinysrgb&w=1400", imageAlt: "Engineer checking a solar array" },
-  { imageSrc: "https://images.pexels.com/photos/414837/pexels-photo-414837.jpeg?auto=compress&cs=tinysrgb&w=1400", imageAlt: "Wind turbine on a green hill" },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png?_wi=4", imageAlt: "High Power Electrical Services Group official 24/7 service van" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66531.jpg", imageAlt: "Electrician in overalls focused on work in switchboard with fuses using tablet" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-using-electrical-connection-cable_169016-53617.jpg", imageAlt: "A male electrician works in a switchboard using an electrical connection cable" }
 ];
 
-const fieldDefs = [
-  { name: "name", type: "text", wide: false },
-  { name: "company", type: "text", wide: false },
-  { name: "email", type: "email", wide: true },
-];
-
-const ContactColumnWindow = ({
-  title = "Start a project",
-  submitText = "Send message",
-  successText = "Thanks, we will be in touch soon",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
+export default function ContactColumnWindow({
+  label = "Contact",
+  title = "Request an Estimate",
+  description = "Get in touch with High Power Electric, LLC for fast, professional electrical contractor services in South Florida.",
+  submitText = "Submit Request",
+  successText = "Thank you. We will reply with an estimate.",
+  sendingText = "Sending request...",
+  errorText = "Unable to send. Please call (305) 775-4516.",
   images = defaults,
   ariaLabel,
-  labels = { name: "Name", company: "Company", email: "Email", message: "Message" },
+  labels = { name: "Full Name", company: "Project Type or Location", email: "Email Address", message: "Project Details" },
   className,
-}: ContactColumnWindowProps) => {
+}: ContactColumnWindowProps) {
+  const uid = useId();
   const reduce = useReducedMotion();
-  const kit = useKitMotion();
-  const windowRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(windowRef, { once: true, amount: 0.15 });
   const form = useSiteForm();
-  const [slide, setSlide] = useState({ current: 0, previous: -1, round: 0 });
-  const { scrollYProgress } = useScroll({ target: windowRef, offset: ["start end", "end start"] });
-  const drift = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
-  const count = images.length;
-
-  useEffect(() => {
-    if (!inView || reduce || count < 2) return;
-    const id = window.setInterval(() => setSlide((s) => ({ current: (s.current + 1) % count, previous: s.current, round: s.round + 1 })), 4000);
-    return () => window.clearInterval(id);
-  }, [inView, reduce, count]);
-
-  const current = images[slide.current] ?? images[0];
-  const previous = slide.previous >= 0 ? images[slide.previous] : undefined;
-  const imgReady = useImageReady(windowRef, inView);
-  const play = (inView && imgReady) || Boolean(reduce);
 
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2 lg:items-stretch">
-        <div className="flex flex-col">
-          <MaskedLineReveal tag="h2" text={title} className="text-balance text-[length:var(--text-h2)] leading-[1.1]" />
-          <motion.form
-            onSubmit={form.onSubmit}
-            initial={reduce ? false : { opacity: 0, y: 16 }}
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center">
+        {label && (
+          <div className="flex items-center gap-2 mb-2">
+            <div aria-hidden="true" className="size-2 rounded-full bg-accent" />
+            <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.18em] text-muted-foreground">{label}</p>
+          </div>
+        )}
+        <TerminalTitleSweep
+          text={title}
+          className="max-w-[16em] text-balance text-center font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] font-normal leading-none tracking-[-0.04em] text-foreground"
+        />
+        {description && (
+          <p className="mt-4 max-w-[38rem] text-balance text-center font-[family-name:var(--font-body)] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{description}</p>
+        )}
+
+        <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Side Information and Photos */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-            transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-            className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-x-[var(--gap)] gap-y-8 sm:grid-cols-2"
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col gap-6 lg:col-span-5"
           >
-            {form.honeypot}
-            {fieldDefs.map((field) => (
-              <label key={field.name} className={cn("flex min-w-0 flex-col gap-2", field.wide && "sm:col-span-2")}>
-                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{labels[field.name as "name" | "company" | "email"]}</p>
-                <input
-                  name={field.name}
-                  type={field.type}
-                  required={field.name !== "company"}
-                  className="w-full min-w-0 border-b border-input bg-transparent py-2.5 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground"
-                />
-              </label>
-            ))}
-            <label className="flex min-w-0 flex-col gap-2 sm:col-span-2">
-              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{labels.message}</p>
-              <textarea name="message" rows={3} required className="w-full resize-none border-b border-input bg-transparent py-2.5 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground" />
-            </label>
-            <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-pair group inline-flex items-center gap-[2px] rounded-full">
-                <div className="btn-secondary">
-                  <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
-                </div>
-                <div className="btn-secondary size-[2.5rem] shrink-0 px-0">
-                  <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[0.875rem] group-hover:rotate-45 group-focus-visible:rotate-45" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
-                  </svg>
-                </div>
-              </button>
-              {form.sent && <p role="status" className="text-[length:var(--text-small)] text-muted-foreground">{successText}</p>}
+            <div className="rounded-[var(--radius-card)] bg-card p-6 border border-border/50">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-foreground font-semibold bg-accent inline-block px-2 py-0.5 mb-3">Miami Lakes Office</p>
+              <h3 className="font-[family-name:var(--font-heading)] text-xl font-medium text-foreground">High Power Electric, LLC</h3>
+              <p className="font-mono text-xs text-muted-foreground mt-1">License: EC13006261</p>
+
+              <ul className="mt-6 flex flex-col gap-3 font-[family-name:var(--font-body)] text-sm border-t border-border/50 pt-4">
+                <li className="flex items-center gap-3 text-foreground">
+                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0">Address:</span>
+                  <span>16818 NW 91st Ct, Miami Lakes, FL 33018</span>
+                </li>
+                <li className="flex items-center gap-3 text-foreground">
+                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0">Phone:</span>
+                  <a href="tel:3057754516" className="hover:text-accent font-medium">(305) 775-4516</a>
+                </li>
+                <li className="flex items-center gap-3 text-foreground">
+                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0">Email:</span>
+                  <a href="mailto:jcolina@hpowerelectric.com" className="hover:text-accent font-medium">jcolina@hpowerelectric.com</a>
+                </li>
+                <li className="flex items-center gap-3 text-foreground">
+                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0">Contact:</span>
+                  <span>Jesus Colina</span>
+                </li>
+              </ul>
             </div>
-          </motion.form>
-        </div>
-        <div ref={windowRef} className="relative h-[26rem] overflow-hidden rounded-[var(--radius-image)] lg:h-auto lg:min-h-[32rem]">
-          <motion.div style={{ y: reduce ? 0 : drift }} className="absolute inset-x-0 -top-[6%] h-[112%]">
-            {previous && <Media src={previous.imageSrc} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
-            <div key={slide.round} role="img" aria-label={current.imageAlt ?? ""} className="absolute inset-0">
-              {[0, 1, 2, 3].map((strip) => (
-                <motion.div
-                  key={strip}
-                  initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
-                  animate={play ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
-                  transition={{ duration: kit.slow, ease: kit.easeInOut, delay: strip * 0.07 }}
-                  style={{ left: `${strip * 25}%` }}
-                  className="absolute inset-y-0 w-[25.2%] overflow-hidden"
-                >
-                  <MotionMedia
-                    src={current.imageSrc}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    initial={reduce ? false : { scale: 1.08 }}
-                    animate={play ? { scale: 1 } : undefined}
-                    transition={{ duration: kit.slow, ease: kit.ease }}
-                    style={{ left: `${-strip * 100}%` }}
-                    className="absolute top-0 h-full w-[400%] max-w-none object-cover"
-                  />
-                </motion.div>
-              ))}
-            </div>
+
+            {/* Photo Cards */}
+            {images.length > 0 && (
+              <div className="grid grid-cols-2 gap-3">
+                {images.slice(0, 2).map((photo, idx) => (
+                  <div key={idx} className="aspect-[4/3] rounded-[var(--radius)] overflow-hidden border border-border/50 bg-muted">
+                    <Media src={photo.imageSrc} alt={photo.imageAlt || ""} loading="lazy" decoding="async" className="size-full object-cover" />
+                  </div>
+                ))}
+              </div>
+            )}
           </motion.div>
-          {[1, 2, 3].map((line) => (
-            <motion.div
-              key={line}
-              aria-hidden="true"
-              initial={reduce ? false : { scaleY: 0 }}
-              animate={play ? { scaleY: 1 } : undefined}
-              transition={{ duration: kit.slow, ease: kit.easeInOut, delay: 0.3 + line * 0.07 }}
-              style={{ left: `${line * 25}%` }}
-              className="absolute inset-y-0 w-px origin-top bg-white/25"
-            />
-          ))}
+
+          {/* Form Card */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.215, 0.61, 0.355, 1] }}
+            className="relative min-w-0 rounded-[var(--radius-card)] bg-deep p-6 sm:p-8 lg:p-10 text-deep-foreground shadow-2xl lg:col-span-7"
+          >
+            <div aria-hidden="true" className="absolute bottom-[calc(100%-1px)] left-[16%] right-[16%] h-[0.875rem] bg-deep [clip-path:polygon(0.875rem_0,calc(100%-0.875rem)_0,100%_100%,0_100%)]" />
+            <form onSubmit={form.onSubmit} className="flex flex-col gap-6">
+              {form.honeypot}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor={`${uid}-name`} className="text-sm font-medium text-white/90">
+                    {labels.name} *
+                  </label>
+                  <input
+                    id={`${uid}-name`}
+                    name="name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    placeholder="Jesus Colina"
+                    disabled={form.sent}
+                    className="w-full border-0 border-b border-white/20 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor={`${uid}-email`} className="text-sm font-medium text-white/90">
+                    {labels.email} *
+                  </label>
+                  <input
+                    id={`${uid}-email`}
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder=""
+                    disabled={form.sent}
+                    className="w-full border-0 border-b border-white/20 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor={`${uid}-company`} className="text-sm font-medium text-white/90">
+                  {labels.company}
+                </label>
+                <input
+                  id={`${uid}-company`}
+                  name="company"
+                  type="text"
+                  placeholder="e.g. Commercial Building or Miami Lakes"
+                  disabled={form.sent}
+                  className="w-full border-0 border-b border-white/20 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor={`${uid}-message`} className="text-sm font-medium text-white/90">
+                  {labels.message} *
+                </label>
+                <textarea
+                  id={`${uid}-message`}
+                  name="message"
+                  required
+                  rows={4}
+                  placeholder="Describe your electrical project, timing, or service requirements..."
+                  disabled={form.sent}
+                  className="w-full resize-none border-0 border-b border-white/20 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
+                />
+              </div>
+
+              <div className="mt-2 flex flex-col gap-3">
+                <button
+                  type="submit"
+                  disabled={form.sent || form.sending}
+                  aria-live="polite"
+                  className="btn-primary min-h-[3.25rem] w-full tracking-[0.125rem] disabled:opacity-60"
+                >
+                  <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
+                </button>
+
+                <AnimatePresence>
+                  {form.sent && (
+                    <p role="status" className="text-center text-sm text-accent font-medium">
+                      {successText}
+                    </p>
+                  )}
+                </AnimatePresence>
+              </div>
+            </form>
+          </motion.div>
         </div>
       </div>
     </section>
   );
-};
-
-export default ContactColumnWindow;
+}
