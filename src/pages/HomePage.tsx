@@ -21,7 +21,7 @@ export default function HomePage() {
             text: "Call Now",
             href: "tel:3057754516"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/male-architect-looking-white-paper-clipboard_23-2147842933.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/male-architect-looking-white-paper-clipboard_23-2147842933.jpg?_wi=2"
           imageAlt="Male architect looking at white paper on clipboard"
           introDelay={0.5}
         />
@@ -40,7 +40,7 @@ export default function HomePage() {
                 "Interior and exterior lighting",
                 "Code compliant installation"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/male-architect-looking-white-paper-clipboard_23-2147842933.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-architect-looking-white-paper-clipboard_23-2147842933.jpg?_wi=3",
               imageAlt: "Male architect looking at white paper on clipboard",
               href: "#contact"
             },
@@ -52,7 +52,7 @@ export default function HomePage() {
                 "Fault location and repair",
                 "Emergency electrical response"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-working-switchboard-with-electrical-connection-cable-copy-space_169016-52810.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-working-switchboard-with-electrical-connection-cable-copy-space_169016-52810.jpg?_wi=1",
               imageAlt: "Electrician working in switchboard with electrical connection cable copy space",
               href: "#contact"
             },
@@ -95,7 +95,7 @@ export default function HomePage() {
           items={[
             {
               title: "Emergency Electrical & Rapid Dispatch",
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-working-switchboard-with-electrical-connection-cable-copy-space_169016-52810.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-working-switchboard-with-electrical-connection-cable-copy-space_169016-52810.jpg?_wi=2",
               imageAlt: "Electrician working in switchboard with electrical connection cable copy space",
               href: "#contact"
             },
@@ -157,21 +157,21 @@ export default function HomePage() {
               name: "Megan Morales",
               role: "Homeowner, Miami Lakes",
               quote: "High Power Electric updated our main panel quickly and neatly. Professional team and clear communication throughout.",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-with-coffee-cup-cabin_53876-96615.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-with-coffee-cup-cabin_53876-96615.jpg?_wi=2",
               imageAlt: "Woman with a coffee cup in a cabin"
             },
             {
               name: "Callum Henderson",
               role: "Commercial Manager",
               quote: "Their commercial electrical wiring for our building expansion was executed on schedule with outstanding precision.",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-businessman-using-laptop-restaurant_23-2147956341.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiling-businessman-using-laptop-restaurant_23-2147956341.jpg?_wi=2",
               imageAlt: "Smiling businessman using laptop in restaurant"
             },
             {
               name: "Lauren Okafor",
               role: "Retail Property Owner",
               quote: "They diagnosed our lighting circuit issue fast and resolved it without disrupting our daily store hours.",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-asian-woman-holds-cup-coffee-prepare-drinks-clients-cafe-working-s_1258-138290.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-asian-woman-holds-cup-coffee-prepare-drinks-clients-cafe-working-s_1258-138290.jpg?_wi=2",
               imageAlt: "Portrait of smiling asian woman holds cup of coffee prepare drinks for clients in cafe working and s"
             },
             {
