@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=PT+Mono&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
@@ -11,14 +11,14 @@
 /* webild:theme-ai */
 :root {
   --primary-cta: #0b1424;
-  --primary-cta-text: #f3f5f8;
-  --secondary-cta: #e9ebef;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #ffffff;
   --secondary-cta-text: #0b1424;
-  --background-accent: #003fd5;
+  --background-accent: #1769ff;
 
   --background: #f3f5f8;
   --foreground: #0b1424;
-  --card: #e9ebef;
+  --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -26,36 +26,36 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #e9ebef;
-  --muted-foreground: #606774;
+  --muted: #e2e8f0;
+  --muted-foreground: #475569;
   --accent: var(--background-accent);
-  --accent-foreground: #eefeff;
-  --deep: #eefeff;
-  --deep-foreground: #335763;
+  --accent-foreground: #ffffff;
+  --deep: #0b1424;
+  --deep-foreground: #ffffff;
   --destructive: #e5484d;
-  --destructive-foreground: #161616;
-  --border: #dbdee3;
-  --input: #caced4;
-  --ring: var(--primary-cta);
-  --tint-1: #bfc8da;
-  --tint-2: #e5f4ff;
-  --tint-3: #f2f4f7;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #1769ff;
+  --tint-1: #1a273e;
+  --tint-2: #eef5ff;
+  --tint-3: #f8fafc;
 
-  --font-heading: "Bebas Neue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "PT Mono", ui-monospace, Menlo, monospace;
-  --heading-weight: 400;
-  --heading-tracking: -0.04em;
-  --heading-leading: 1.05;
+  --heading-weight: 600;
+  --heading-tracking: -0.03em;
+  --heading-leading: 1.1;
   --text-display: clamp(2.5rem, 1.664rem + 3.429vw, 4.75rem);
   --text-h1: clamp(2.5rem, 1.664rem + 3.429vw, 4.75rem);
-  --text-h2: clamp(2.25rem, 1.6rem + 2.667vw, 4rem);
-  --text-h3: clamp(1.5rem, 1.221rem + 1.143vw, 2.25rem);
-  --text-body-lg: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+  --text-h2: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 1vw, 2rem);
+  --text-body-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.35rem);
   --text-body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);
   --text-small: 0.9375rem;
   --text-label: 0.8125rem;
-  --label-tracking: 0em;
+  --label-tracking: 0.05em;
   --label-case: uppercase;
 
   --gutter: 1rem;
@@ -133,7 +133,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Bebas Neue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);

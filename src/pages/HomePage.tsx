@@ -20,11 +20,15 @@ export default function HomePage() {
           description="Professional electrical contracting solutions for residential and commercial projects in South Florida. License EC13006261."
           primaryButton={{
             text: "Request an Estimate",
-            href: "#contact"
+            href: "/contact"
+          }}
+          secondaryButton={{
+            text: "Call Now",
+            href: "tel:3057754516"
           }}
           imageSrc="https://img.b2bpic.net/free-photo/exterior-modern-buildings_1127-3168.jpg"
           imageAlt="commercial office exterior lighting"
-          introDelay={1.7}
+          introDelay={0.5}
         />
       </div>
 
