@@ -103,8 +103,8 @@ export default function ContactPage() {
           successText="Thank you. We will review your request and reply promptly."
           images={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-53632.jpg",
-              imageAlt: "Man an electrical working in a switchboard with fuses uses a tablet"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png",
+              imageAlt: "High Power Electrical Services Group official 24/7 service van"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg?_wi=1",
