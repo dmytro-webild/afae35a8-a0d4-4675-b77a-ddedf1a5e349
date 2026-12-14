@@ -15,6 +15,7 @@ type FooterLimeWordmarkProps = {
   primaryButton?: { text: string; href?: string };
   columns?: FooterColumn[];
   wordmark?: string;
+  logoSrc?: string;
   city?: string;
   timeZone?: string;
   copyright?: string;
@@ -23,8 +24,28 @@ type FooterLimeWordmarkProps = {
 };
 
 const defaultColumns: FooterColumn[] = [
-  { title: "Pages", links: [{ text: "Home", href: "/" }, { text: "About Us", href: "/about" }, { text: "Services", href: "/services" }, { text: "Contact", href: "/contact" }] },
-  { title: "Contact Info", links: [{ text: "(305) 775-4516", href: "tel:3057754516" }, { text: "jcolina@hpowerelectric.com", href: "mailto:jcolina@hpowerelectric.com" }] },
+  {
+    title: "Pages",
+    links: [
+      { text: "Home", href: "/" },
+      { text: "About Us", href: "/about" },
+      { text: "Services Overview", href: "/services" },
+      { text: "Commercial Electrical", href: "/commercial-electrical" },
+      { text: "Residential Electrical", href: "/residential-electrical" },
+      { text: "Project Gallery", href: "/projects" },
+      { text: "Contact Us", href: "/contact" },
+    ],
+  },
+  {
+    title: "Contact Info",
+    links: [
+      { text: "16818 NW 91st Ct, Miami Lakes, FL 33018", href: "/contact" },
+      { text: "(305) 775-4516", href: "tel:3057754516" },
+      { text: "jcolina@hpowerelectric.com", href: "mailto:jcolina@hpowerelectric.com" },
+      { text: "Contact: Jesus Colina", href: "/contact" },
+      { text: "License: EC13006261", href: "/about" },
+    ],
+  },
 ];
 
 const formatTime = (timeZone: string) => {
@@ -39,10 +60,11 @@ export default function FooterLimeWordmark({
   description = "Professional residential and commercial electrical contracting solutions in Miami Lakes and South Florida. License EC13006261.",
   primaryButton = { text: "Request Estimate", href: "/contact" },
   columns = defaultColumns,
-  wordmark = "High Power Electric",
+  wordmark = "High Power Electric Services Group",
+  logoSrc = "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797247488822-jluk4y40.jpg",
   city = "Miami Lakes, FL",
   timeZone = "America/New_York",
-  copyright = "©2026 High Power Electric, LLC. All rights reserved.",
+  copyright = "©2026 High Power Electric Services Group. All rights reserved. Established in 1991.",
   ariaLabel,
   className,
 }: FooterLimeWordmarkProps) {
@@ -57,15 +79,22 @@ export default function FooterLimeWordmark({
 
   return (
     <footer aria-label={ariaLabel ?? "Footer"} className={cn("relative z-[2] text-deep-foreground", className)}>
-      <TerminalNotch top={{ from: 1, to: -1 }} className="overflow-hidden bg-deep">
+      <TerminalNotch top={{ from: 1, to: -1 }} className="overflow-hidden bg-[#0B0F19]">
         <div className="mx-auto w-[var(--container)] pb-12 pt-24 lg:pt-32">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Left Column: Brand & Description */}
             <div className="flex flex-col items-start gap-6 lg:col-span-5">
-              <a href="/" className="block">
-                <p className="font-[family-name:var(--font-heading)] text-2xl lg:text-3xl font-normal leading-none tracking-tight text-white">
-                  {wordmark}
-                </p>
+              <a href="/" className="flex flex-col items-start gap-3">
+                <img src={logoSrc} alt="High Power Electric Services Group Est. 1991" className="h-[3rem] w-auto object-contain rounded bg-white p-2 shadow-md" />
+                <div>
+                  <p className="font-[family-name:var(--font-heading)] text-2xl lg:text-3xl font-extrabold leading-tight tracking-tight text-white">
+                    <span className="text-[#0047AB]">High Power</span>{" "}
+                    <span className="text-[#F26522]">Electric</span>
+                  </p>
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/70 font-semibold mt-1">
+                    Services Group • Est. 1991
+                  </p>
+                </div>
               </a>
               {description && (
                 <p className="max-w-[22rem] font-[family-name:var(--font-body)] text-sm leading-relaxed text-white/70">
@@ -107,7 +136,7 @@ export default function FooterLimeWordmark({
 
           {/* Big Wordmark Banner */}
           <div className="mt-16 border-t border-white/10 pt-8 flex flex-col gap-6">
-            <p className="font-[family-name:var(--font-heading)] text-[clamp(2.5rem,8vw,7rem)] font-normal leading-none tracking-tight text-white/10 select-none">
+            <p className="font-[family-name:var(--font-heading)] text-[clamp(2rem,6vw,5.5rem)] font-normal leading-none tracking-tight text-white/10 select-none">
               {wordmark}
             </p>
 

@@ -52,13 +52,17 @@ const NameWipeLoader = ({ name, onComplete, className }: NameWipeLoaderProps) =>
   if (done) return null;
 
   return (
-    <div ref={ref} role="status" aria-label="Loading" className={cn("fixed inset-0 z-[100] overflow-clip", className)}>
+    <div ref={ref} role="status" aria-label={`Loading ${name}`} className={cn("fixed inset-0 z-[100] overflow-clip", className)}>
       <div data-cover className="absolute inset-0 bg-background" />
-      <div data-panel aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-deep px-5 text-deep-foreground">
-        <div className="overflow-hidden max-w-[90vw]">
-          <p data-name className="font-[family-name:var(--font-heading)] pb-[0.12em] text-center text-[clamp(2.5rem,7vw,7.5rem)] leading-[0.95] tracking-[-0.04em] font-normal text-white uppercase">
-            {name}
-          </p>
+      <div data-panel aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center bg-[#0B0F19] px-5 text-white">
+        <div className="overflow-hidden max-w-[90vw] text-center">
+          <div data-name className="font-[family-name:var(--font-heading)] pb-[0.12em] text-center text-[clamp(2.2rem,6vw,6.5rem)] leading-[0.95] tracking-[-0.04em] font-extrabold uppercase">
+            <span className="text-[#0047AB]">HIGH POWER</span>{" "}
+            <span className="text-[#F26522]">ELECTRIC</span>
+            <span className="block mt-3 text-xs sm:text-sm font-mono tracking-[0.25em] text-white/80 font-normal">
+              SERVICES GROUP • EST. 1991
+            </span>
+          </div>
         </div>
       </div>
     </div>

@@ -9,16 +9,16 @@ export default function AboutPage() {
       <section className="w-[var(--container)] mx-auto py-[var(--section-space)]">
         <div className="max-w-3xl">
           <Reveal variant="up">
-            <div className="inline-block bg-accent px-2 py-1 text-accent-foreground font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase mb-4">
-              About High Power Electric, LLC
+            <div className="inline-block bg-[#0047AB] text-white px-3 py-1 font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-bold tracking-wider uppercase mb-4 rounded">
+              Established in 1991
             </div>
             <MaskedLineReveal
               tag="h1"
-              text="Established Electrical Excellence in South Florida"
-              className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] [font-weight:var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-foreground mb-6"
+              text="High Power Electric Services Group"
+              className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] font-extrabold leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-foreground mb-6"
             />
             <p className="text-[length:var(--text-body-lg)] text-muted-foreground leading-[1.5] mb-8">
-              High Power Electric, LLC is a full-service electrical contracting firm based in Miami Lakes, Florida. Managed by Jesus Colina, our team brings technical mastery, uncompromising safety standards, and reliable electrical solutions to residential and commercial clients across South Florida.
+              <strong className="text-[#0047AB]">High Power</strong> <strong className="text-[#F26522]">Electric</strong> Services Group, established in 1991, is a premier full-service electrical contracting firm based in Miami Lakes, Florida. Managed by Jesus Colina, our team brings over three decades of technical mastery, uncompromising safety standards, and reliable electrical solutions to residential and commercial clients across South Florida.
             </p>
           </Reveal>
         </div>
@@ -26,8 +26,8 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 my-12 items-stretch">
           <Reveal variant="fade" className="kit-card bg-card rounded-[var(--radius-card)] overflow-hidden border border-border shadow-xs flex items-center justify-center">
             <Media
-              src="https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg"
-              alt="Male electrician working on an electrical switchboard"
+              src="https://img.b2bpic.net/free-photo/panning-shot-armed-forces-headquarters-used-tracking-rockets_482257-124822.jpg"
+              alt="Panning shot of armed forces headquarters used for tracking rockets"
               className="w-full h-full min-h-[380px] object-cover"
             />
           </Reveal>

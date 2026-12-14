@@ -9,16 +9,16 @@ export default function CommercialPage() {
       <section className="w-[var(--container)] mx-auto py-[var(--section-space)]">
         <div className="max-w-3xl mb-12">
           <Reveal variant="up">
-            <div className="inline-block bg-accent px-2 py-1 text-accent-foreground font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase mb-4">
-              Commercial Contracting
+            <div className="inline-block bg-[#0047AB] text-white px-3 py-1 font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-bold uppercase mb-4 rounded tracking-wider">
+              High Power Electric Services Group • Est. 1991
             </div>
             <MaskedLineReveal
               tag="h1"
-              text="Commercial Electrical Systems & Installations"
+              text="Commercial Electrical Systems & Contracting"
               className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] [font-weight:var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-foreground mb-4"
             />
             <p className="text-[length:var(--text-body-lg)] text-muted-foreground leading-[1.5]">
-              High Power Electric, LLC delivers reliable, code-compliant commercial electrical contracting for corporate offices, retail centers, warehouses, and industrial properties throughout Miami Lakes and South Florida.
+              <strong className="text-[#0047AB]">High Power</strong> <strong className="text-[#F26522]">Electric</strong> Services Group, established in 1991, delivers reliable, code-compliant commercial electrical contracting for corporate offices, retail centers, warehouses, and industrial properties throughout Miami Lakes and South Florida.
             </p>
           </Reveal>
         </div>
@@ -26,8 +26,8 @@ export default function CommercialPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-16">
           <Reveal variant="fade" className="kit-card rounded-[var(--radius-card)] overflow-hidden border border-border shadow-xs sticky top-28">
             <Media
-              src="https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg"
-              alt="Commercial high voltage electrical distribution panel installation"
+              src="https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-51730.jpg"
+              alt="Man an electrical working in a switchboard with fuses uses a tablet"
               className="w-full h-[480px] object-cover"
             />
           </Reveal>

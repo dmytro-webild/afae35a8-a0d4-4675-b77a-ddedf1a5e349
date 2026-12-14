@@ -23,7 +23,7 @@ type FaqGlyphRowsProps = {
 const defaults: Question[] = [
   {
     title: "Are you fully licensed and insured?",
-    description: "Yes, High Power Electric, LLC is a professional electrical contractor operating under Florida license EC13006261.",
+    description: "Yes, High Power Electric Services Group (established in 1991) is a professional electrical contractor operating under Florida license EC13006261.",
   },
   {
     title: "What areas in South Florida do you serve?",
@@ -67,7 +67,7 @@ export default function FaqGlyphRows({
           {label && (
             <div className="flex items-center gap-2 mb-2">
               <div aria-hidden="true" className="size-2 rounded-full bg-accent" />
-              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.18em] text-muted-foreground">{label}</p>
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.18em] text-muted-foreground font-semibold">{label}</p>
             </div>
           )}
           <TerminalTitleSweep
@@ -84,7 +84,7 @@ export default function FaqGlyphRows({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: 0.2 }}
-              className="relative mt-8 max-w-[26rem] rounded-[var(--radius-card)] bg-card p-6 text-card-foreground border border-border/50"
+              className="relative mt-8 max-w-[26rem] rounded-[var(--radius-card)] bg-card p-6 text-card-foreground border border-border/50 shadow-sm"
             >
               <div aria-hidden="true" className="absolute bottom-[calc(100%-1px)] left-[16%] right-[16%] h-[0.75rem] bg-card [clip-path:polygon(0.75rem_0,calc(100%-0.75rem)_0,100%_100%,0_100%)]" />
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground font-semibold">Have more questions?</p>

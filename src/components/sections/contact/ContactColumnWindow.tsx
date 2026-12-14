@@ -28,14 +28,14 @@ type ContactColumnWindowProps = {
 
 const defaults: Photo[] = [
   { imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg?_wi=2", imageAlt: "Electrician working on electrical switchboard" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66531.jpg", imageAlt: "Electrician in overalls focused on work in switchboard with fuses using tablet" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-using-electrical-connection-cable_169016-53617.jpg", imageAlt: "A male electrician works in a switchboard using an electrical connection cable" }
+  { imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg?_wi=2", imageAlt: "Electrician in overalls focused on work in switchboard with fuses using tablet" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66391.jpg?_wi=2", imageAlt: "A male electrician works in a switchboard using an electrical connection cable" }
 ];
 
 export default function ContactColumnWindow({
   label = "Contact",
   title = "Request an Estimate",
-  description = "Get in touch with High Power Electric, LLC for fast, professional electrical contractor services in South Florida.",
+  description = "Get in touch with High Power Electric Services Group (established in 1991) for fast, professional electrical contractor services in South Florida.",
   submitText = "Submit Request",
   successText = "Thank you. We will reply with an estimate.",
   sendingText = "Sending request...",
@@ -55,7 +55,7 @@ export default function ContactColumnWindow({
         {label && (
           <div className="flex items-center gap-2 mb-2">
             <div aria-hidden="true" className="size-2 rounded-full bg-accent" />
-            <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.18em] text-muted-foreground">{label}</p>
+            <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.18em] text-muted-foreground font-semibold">{label}</p>
           </div>
         )}
         <TerminalTitleSweep
@@ -75,26 +75,28 @@ export default function ContactColumnWindow({
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col gap-6 lg:col-span-5"
           >
-            <div className="rounded-[var(--radius-card)] bg-card p-6 border border-border/50">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-foreground font-semibold bg-accent inline-block px-2 py-0.5 mb-3">Miami Lakes Office</p>
-              <h3 className="font-[family-name:var(--font-heading)] text-xl font-medium text-foreground">High Power Electric, LLC</h3>
-              <p className="font-mono text-xs text-muted-foreground mt-1">License: EC13006261</p>
+            <div className="rounded-[var(--radius-card)] bg-card p-6 border border-border/50 shadow-sm">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-foreground font-semibold bg-accent inline-block px-2.5 py-1 rounded mb-3">Miami Lakes Office</p>
+              <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold text-foreground">
+                <span className="text-[#0047AB]">High Power</span> <span className="text-[#F26522]">Electric</span> Services Group
+              </h3>
+              <p className="font-mono text-xs text-muted-foreground mt-1 font-medium">License: EC13006261 • Est. 1991</p>
 
               <ul className="mt-6 flex flex-col gap-3 font-[family-name:var(--font-body)] text-sm border-t border-border/50 pt-4">
                 <li className="flex items-center gap-3 text-foreground">
-                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0">Address:</span>
+                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0 font-semibold">Address:</span>
                   <span>16818 NW 91st Ct, Miami Lakes, FL 33018</span>
                 </li>
                 <li className="flex items-center gap-3 text-foreground">
-                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0">Phone:</span>
-                  <a href="tel:3057754516" className="hover:text-accent font-medium">(305) 775-4516</a>
+                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0 font-semibold">Phone:</span>
+                  <a href="tel:3057754516" className="hover:text-accent font-medium transition-colors">(305) 775-4516</a>
                 </li>
                 <li className="flex items-center gap-3 text-foreground">
-                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0">Email:</span>
-                  <a href="mailto:jcolina@hpowerelectric.com" className="hover:text-accent font-medium">jcolina@hpowerelectric.com</a>
+                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0 font-semibold">Email:</span>
+                  <a href="mailto:jcolina@hpowerelectric.com" className="hover:text-accent font-medium transition-colors">jcolina@hpowerelectric.com</a>
                 </li>
                 <li className="flex items-center gap-3 text-foreground">
-                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0">Contact:</span>
+                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider w-16 shrink-0 font-semibold">Contact:</span>
                   <span>Jesus Colina</span>
                 </li>
               </ul>
@@ -137,7 +139,7 @@ export default function ContactColumnWindow({
                     autoComplete="name"
                     placeholder="Jesus Colina"
                     disabled={form.sent}
-                    className="w-full border-0 border-b border-white/20 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
+                    className="w-full border-0 border-b border-white/25 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
                   />
                 </div>
 
@@ -151,9 +153,9 @@ export default function ContactColumnWindow({
                     type="email"
                     required
                     autoComplete="email"
-                    placeholder=""
+                    placeholder="jcolina@hpowerelectric.com"
                     disabled={form.sent}
-                    className="w-full border-0 border-b border-white/20 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
+                    className="w-full border-0 border-b border-white/25 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
                   />
                 </div>
               </div>
@@ -166,9 +168,9 @@ export default function ContactColumnWindow({
                   id={`${uid}-company`}
                   name="company"
                   type="text"
-                  placeholder="e.g. Commercial Building or Miami Lakes"
+                  placeholder="e.g. Commercial Facility or Residence in Miami Lakes"
                   disabled={form.sent}
-                  className="w-full border-0 border-b border-white/20 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
+                  className="w-full border-0 border-b border-white/25 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
                 />
               </div>
 
@@ -183,7 +185,7 @@ export default function ContactColumnWindow({
                   rows={4}
                   placeholder="Describe your electrical project, timing, or service requirements..."
                   disabled={form.sent}
-                  className="w-full resize-none border-0 border-b border-white/20 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
+                  className="w-full resize-none border-0 border-b border-white/25 bg-transparent pb-2.5 text-sm text-white outline-none transition-colors focus:border-accent placeholder:text-white/40"
                 />
               </div>
 

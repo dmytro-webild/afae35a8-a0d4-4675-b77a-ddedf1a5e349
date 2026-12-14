@@ -30,6 +30,7 @@ export default function HeroColumnGrid({
   secondaryButton = { text: "Call Now", href: "tel:3057754516" },
   imageSrc = "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg?_wi=1",
   imageAlt = "Professional electrician working on high-voltage electrical switchboard panel",
+  videoSrc,
   introDelay = 0.2,
   ariaLabel,
   className = "",
@@ -43,16 +44,18 @@ export default function HeroColumnGrid({
     >
       <TerminalNotch bottom={{}} className="bg-deep pt-28 pb-16 lg:pt-36 lg:pb-24 text-white">
         <div className="mx-auto w-[var(--container)] flex flex-col items-center text-center">
-          {/* Section Label */}
+          {/* Section Label Badge */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay }}
-            className="mb-4 flex items-center gap-2"
+            className="mb-6 flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/10 px-4 py-1.5 border border-white/20 shadow-md backdrop-blur-sm"
           >
-            <div aria-hidden="true" className="size-2 bg-accent rounded-full" />
-            <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.18em] text-white/80">
-              Licensed Electrical Contractor • EC13006261
+            <div aria-hidden="true" className="size-2 bg-accent rounded-full animate-pulse" />
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white">
+              <span className="text-[#3b82f6]">HIGH POWER</span>{" "}
+              <span className="text-accent">ELECTRIC</span>{" "}
+              <span>SERVICES GROUP</span> • EST. 1991 • LIC #EC13006261
             </p>
           </motion.div>
 
@@ -79,7 +82,7 @@ export default function HeroColumnGrid({
             </motion.p>
           )}
 
-          {/* Buttons */}
+          {/* Action Buttons */}
           {(primaryButton || secondaryButton) && (
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -100,24 +103,28 @@ export default function HeroColumnGrid({
             </motion.div>
           )}
 
-          {/* Electrical Contracting Showcase Media */}
+          {/* Electrical Work Media Cards */}
           <motion.div
             initial={reduce ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: EXPO_OUT, delay: introDelay + 0.5 }}
             className="mt-12 w-full max-w-[64rem] grid grid-cols-1 md:grid-cols-2 gap-6 items-center"
           >
-            {/* Primary Electrical Work Photo */}
+            {/* Primary Electrical Work Photo / Video */}
             <div className="h-[360px] sm:h-[420px] rounded-[var(--radius-card)] overflow-hidden border border-white/10 relative group shadow-2xl">
-              <Media
-                src={imageSrc}
-                alt={imageAlt}
-                decoding="async"
-                fetchPriority="high"
-                className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end text-left">
-                <p className="font-mono text-xs text-accent uppercase tracking-wider">Master Craftsmanship</p>
+              {videoSrc ? (
+                <video src={videoSrc} poster={imageSrc} autoPlay muted loop playsInline aria-label={imageAlt} className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              ) : (
+                <Media
+                  src={imageSrc}
+                  alt={imageAlt}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-6 flex flex-col justify-end text-left">
+                <p className="font-mono text-xs text-accent uppercase tracking-wider font-semibold">Master Craftsmanship</p>
                 <p className="font-[family-name:var(--font-heading)] text-lg text-white font-medium mt-1">
                   Commercial & Residential Electrical Systems
                 </p>
@@ -132,8 +139,8 @@ export default function HeroColumnGrid({
                 decoding="async"
                 className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end text-left">
-                <p className="font-mono text-xs text-accent uppercase tracking-wider">Precision Contracting</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-6 flex flex-col justify-end text-left">
+                <p className="font-mono text-xs text-accent uppercase tracking-wider font-semibold">Precision Contracting</p>
                 <p className="font-[family-name:var(--font-heading)] text-lg text-white font-medium mt-1">
                   Main Panel Upgrades & Circuit Troubleshooting
                 </p>

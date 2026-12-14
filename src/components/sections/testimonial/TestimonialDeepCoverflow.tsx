@@ -26,36 +26,36 @@ const defaultItems: Testimonial[] = [
     name: "Megan Morales",
     role: "Homeowner, Miami Lakes",
     quote: "High Power Electric updated our main panel quickly and neatly. Professional team and clear communication throughout.",
-    imageSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-young-woman_23-2148350530.jpg",
-    imageAlt: "Portrait of beautiful young woman",
+    imageSrc: "https://img.b2bpic.net/free-photo/woman-with-coffee-cup-cabin_53876-96615.jpg",
+    imageAlt: "Woman with a coffee cup in a cabin",
   },
   {
     name: "Callum Henderson",
     role: "Commercial Manager",
     quote: "Their commercial electrical wiring for our building expansion was executed on schedule with outstanding precision.",
-    imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-man-teacher-online-tutor-glasses-showing-okay-ok-hand-sign-giving-lessons_1258-245349.jpg",
-    imageAlt: "Portrait of young man teacher online tutor in glasses showing okay ok hand sign giving lessons",
+    imageSrc: "https://img.b2bpic.net/free-photo/smiling-businessman-using-laptop-restaurant_23-2147956341.jpg",
+    imageAlt: "Smiling businessman using laptop in restaurant",
   },
   {
     name: "Lauren Okafor",
     role: "Retail Property Owner",
     quote: "They diagnosed our lighting circuit issue fast and resolved it without disrupting our daily store hours.",
-    imageSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-young-business-asian-woman-with-smart-mobile-phone-coffee-cup_74190-11902.jpg",
-    imageAlt: "Portrait beautiful young business asian woman with smart mobile phone and coffee cup",
+    imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-asian-woman-holds-cup-coffee-prepare-drinks-clients-cafe-working-s_1258-138290.jpg",
+    imageAlt: "Portrait of smiling asian woman holds cup of coffee prepare drinks for clients in cafe working and s",
   },
   {
     name: "Liam Turner",
     role: "Facility Director",
     quote: "Solid technical work on our distribution panels. High Power Electric is our go-to team in South Florida.",
-    imageSrc: "https://img.b2bpic.net/free-photo/farmer-cowshed-with-pitchfork-cleaning-up_1303-30794.jpg",
-    imageAlt: "Farmer at cowshed with pitchfork cleaning up",
+    imageSrc: "https://img.b2bpic.net/free-photo/worker-uniform-against-backdrop-agri-buildings_146671-19124.jpg",
+    imageAlt: "worker in uniform against the backdrop agri buildings",
   },
   {
     name: "Olivia Patel",
     role: "Residential Client",
     quote: "Excellent service on our dedicated circuit installation. Clean work, prompt timing, and very reliable.",
-    imageSrc: "https://img.b2bpic.net/free-photo/lovely-little-girls-using-her-laptop_23-2148001564.jpg",
-    imageAlt: "Lovely little girls using her laptop",
+    imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-candid-girl-watching-videos-laptop-enjoying-movie-eating-front-laptop_1258-281996.jpg",
+    imageAlt: "Portrait of young candid girl watching videos on laptop enjoying movie and eating in front of laptop",
   },
 ];
 
@@ -82,7 +82,7 @@ export default function TestimonialDeepCoverflow({
           {label && (
             <div className="flex items-center gap-2 mb-2">
               <div aria-hidden="true" className="size-2 rounded-full bg-accent" />
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/70">{label}</p>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/70 font-semibold">{label}</p>
             </div>
           )}
 
@@ -129,7 +129,7 @@ export default function TestimonialDeepCoverflow({
                     {current.name}
                   </p>
                   {current.role && (
-                    <p className="font-mono text-xs uppercase tracking-wider text-accent mt-0.5">
+                    <p className="font-mono text-xs uppercase tracking-wider text-accent font-semibold mt-0.5">
                       {current.role}
                     </p>
                   )}
@@ -148,7 +148,7 @@ export default function TestimonialDeepCoverflow({
                   aria-label={`Show testimonial from ${item.name}`}
                   onClick={() => setActive(idx)}
                   className={cn(
-                    "h-2 transition-all duration-300 rounded-full",
+                    "h-2 transition-all duration-300 rounded-full cursor-pointer",
                     active === idx ? "w-8 bg-accent" : "w-2 bg-white/30 hover:bg-white/60"
                   )}
                 />
