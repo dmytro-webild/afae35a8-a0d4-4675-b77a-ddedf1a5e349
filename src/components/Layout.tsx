@@ -10,7 +10,6 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarBoxLinks
           brand="High Power Electric Services Group"
-          logoSrc="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797247488822-jluk4y40.jpg"
           navItems={[
             {
               name: "Home",
@@ -58,7 +57,6 @@ export default function Layout() {
             text: "Request Estimate",
             href: "/contact"
           }}
-          logoSrc="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797247488822-jluk4y40.jpg"
           columns={[
             {
               title: "Pages",
