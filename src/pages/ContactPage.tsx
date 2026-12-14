@@ -103,15 +103,15 @@ export default function ContactPage() {
           successText="Thank you. We will review your request and reply promptly."
           images={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg?_wi=1",
               imageAlt: "High Power Electric 24/7 service fleet vehicle"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg?_wi=1",
               imageAlt: "Male electrical technician working in switchboard"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66391.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66391.jpg?_wi=1",
               imageAlt: "Electrician at switchboard"
             }
           ]}

@@ -12,7 +12,7 @@ const ALL_SERVICES = [
       "Interior, exterior & recessed LED lighting",
       "Dedicated circuits for high-power equipment"
     ],
-    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg?_wi=2",
     imageAlt: "Electrician performing electrical installations in switchboard",
     href: "/contact"
   },
@@ -24,7 +24,7 @@ const ALL_SERVICES = [
       "Faulty outlet and switch repairs",
       "Emergency power diagnostics"
     ],
-    imageSrc: "https://img.b2bpic.net/free-photo/electrician-adjusts-switchboard-tool-work-cable-connection_169016-68424.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/electrician-adjusts-switchboard-tool-work-cable-connection_169016-68424.jpg?_wi=2",
     imageAlt: "Electrician adjusting switchboard wiring and cables",
     href: "/contact"
   },
@@ -36,7 +36,7 @@ const ALL_SERVICES = [
       "Intermittent load drop investigation",
       "Short circuit & grounding fault isolation"
     ],
-    imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-52856.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-52856.jpg?_wi=3",
     imageAlt: "Electrician diagnosing switchboard electrical faults",
     href: "/contact"
   },
@@ -48,7 +48,7 @@ const ALL_SERVICES = [
       "Whole-building surge protection",
       "Subpanel additions for EV chargers & HVAC"
     ],
-    imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg?_wi=3",
     imageAlt: "Closeup of circuit breaker panel and contactors",
     href: "/contact"
   },
@@ -60,7 +60,7 @@ const ALL_SERVICES = [
       "Commercial conduit & cable tray routing",
       "Emergency lighting & exit sign compliance"
     ],
-    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg?_wi=3",
     imageAlt: "Electrician working on commercial high capacity electrical panel",
     href: "/commercial-electrical"
   },
@@ -72,7 +72,7 @@ const ALL_SERVICES = [
       "Level 2 EV charger station wiring",
       "Landscape & architectural lighting design"
     ],
-    imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg?_wi=3",
     imageAlt: "Technician installing residential electrical panel",
     href: "/residential-electrical"
   },
@@ -84,7 +84,7 @@ const ALL_SERVICES = [
       "Permit filing & Miami-Dade inspection prep",
       "Smart load calculation and energy efficiency"
     ],
-    imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-working-with-drill_23-2149366711.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-working-with-drill_23-2149366711.jpg?_wi=2",
     imageAlt: "Construction worker drilling conduit channel",
     href: "/contact"
   }
