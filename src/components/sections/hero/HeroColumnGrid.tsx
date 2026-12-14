@@ -1,9 +1,8 @@
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useCoverNext } from "@/components/kit/sectionNeighbour";
+import { motion, useReducedMotion } from "motion/react";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import HydraArrowPill from "@/components/kit/HydraArrowPill";
-import Media from "@/components/kit/Media";
+import MirrorStage from "@/components/showcase/MirrorStage";
+import { HEADPHONES_URL } from "@/components/kit/headphoneModel";
 
 type Cta = { text: string; href?: string };
 
@@ -21,137 +20,99 @@ type HeroColumnGridProps = {
 };
 
 const EASE_OUT = [0.19, 1, 0.22, 1] as const;
-const EASE_WIPE = [0.65, 0, 0.35, 1] as const;
 
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-
-const LINES = [
-  { left: "0%", className: "hidden lg:block" },
-  { left: "25%", className: "" },
-  { left: "50%", className: "" },
-  { left: "75%", className: "" },
-];
-
-const HeroColumnGrid = ({
-  title = "Clean power for the industry that runs on it",
-  description = "We build and run solar, wind and battery infrastructure so industrial sites cut carbon without cutting output.",
-  primaryButton = { text: "Start a project", href: "#contact" },
-  secondaryButton,
-  imageSrc = "https://images.pexels.com/photos/442589/pexels-photo-442589.jpeg?auto=compress&cs=tinysrgb&w=1600",
-  imageAlt = "",
-  scrollHint = "",
-  introDelay = 0,
+export default function HeroColumnGrid({
+  title = "Powering Projects. Connecting Possibilities.",
+  description = "Professional electrical contracting solutions for residential and commercial projects in South Florida. License EC13006261.",
+  primaryButton = { text: "Request an Estimate", href: "/contact" },
+  secondaryButton = { text: "Call Now", href: "tel:3057754516" },
+  introDelay = 0.3,
   ariaLabel,
   className = "",
-}: HeroColumnGridProps) => {
-  const ref = useRef<HTMLElement>(null);
-  useCoverNext(ref);
+}: HeroColumnGridProps) {
   const reduce = !!useReducedMotion();
   const live = !reduce;
-  const drawLines = live && introDelay < 0.5;
-
-  const { scrollYProgress: pin } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const photoY = useTransform(pin, (v) => (live ? `${clamp01(v) * 14}%` : "0%"));
-  const shade = useTransform(pin, (v) => (live ? clamp01(v) * 0.45 : 0));
-  const textOpacity = useTransform(pin, (v) => (live ? 1 - clamp01(v / 0.45) : 1));
-  const textY = useTransform(pin, (v) => (live ? `${-clamp01(v / 0.45) * 3}rem` : "0rem"));
 
   const rise = (delay: number) =>
     live
-      ? { initial: { opacity: 0, y: "1.25rem" }, animate: { opacity: 1, y: "0rem" }, transition: { duration: 1.1, ease: EASE_OUT, delay } }
+      ? {
+          initial: { opacity: 0, y: "1.25rem" },
+          animate: { opacity: 1, y: "0rem" },
+          transition: { duration: 1.1, ease: EASE_OUT, delay },
+        }
       : {};
 
   return (
-    <section ref={ref} aria-label={ariaLabel || "Hero section"} data-scene className={`${live ? "relative -mb-[100svh] h-[200svh]" : "relative h-svh"} ${className}`}>
-      <div className="sticky top-0 h-svh overflow-hidden bg-deep text-white">
-        <div className="absolute inset-0 overflow-hidden">
-          <motion.div style={{ y: photoY }} className="absolute inset-x-0 -top-[14%] h-[128%] will-change-transform">
-            <Media
-              src={imageSrc}
-              alt={imageAlt}
-              aria-hidden={imageAlt === ""}
-              loading="eager"
-              decoding="async"
-              className="size-full object-cover"
-            />
-          </motion.div>
-          <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
-        </div>
+    <section
+      aria-label={ariaLabel || "Hero section"}
+      className={`relative min-h-svh w-full bg-deep text-white flex flex-col justify-between overflow-hidden pt-20 pb-8 ${className}`}
+    >
+      {/* Background Subtle Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(23,105,255,0.18),transparent_65%)]"
+      />
 
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-[2] w-full -translate-x-1/2 lg:w-[var(--container)]">
-          {LINES.map((line, i) => (
-            <motion.div
-              key={line.left}
-              initial={drawLines ? { transform: "scaleY(0)" } : false}
-              animate={{ transform: "scaleY(1)" }}
-              transition={{ duration: 0.9, ease: EASE_WIPE, delay: 0.1 + i * 0.06 }}
-              style={{ left: line.left }}
-              className={`absolute inset-y-0 w-px origin-top bg-white/25 ${line.className}`}
-            />
-          ))}
-          <motion.div
-            initial={drawLines ? { transform: "scaleY(0)" } : false}
-            animate={{ transform: "scaleY(1)" }}
-            transition={{ duration: 0.9, ease: EASE_WIPE, delay: 0.34 }}
-            className="absolute inset-y-0 right-0 hidden w-px origin-top bg-white/25 lg:block"
-          />
-        </div>
+      {/* Hero Header Content */}
+      <div className="relative z-10 mx-auto flex w-[var(--container)] flex-col items-center text-center pt-6 lg:pt-10">
+        <MaskedLineReveal
+          tag="h1"
+          text={title}
+          immediate
+          delay={introDelay}
+          stagger={0.1}
+          duration={1.1}
+          className="w-[min(100%,48rem)] text-balance text-center font-[family-name:var(--font-heading)] text-[length:calc(var(--text-display)*1.1)] leading-[1.1] tracking-[-0.04em] text-white [font-weight:var(--heading-weight)]"
+        />
 
-        <motion.div
-          style={{ opacity: textOpacity, y: textY }}
-          className="absolute inset-0 z-[3] mx-auto flex w-[var(--container)] flex-col items-center justify-center pt-[4.5rem] text-center"
-        >
-          <MaskedLineReveal
-            tag="h1"
-            text={title}
-            immediate
-            delay={introDelay}
-            stagger={0.1}
-            duration={1.1}
-            className="w-[min(100%,44rem)] text-balance text-center font-[family-name:var(--font-heading)] text-[length:calc(var(--text-display)*1.2)] leading-[1.1] tracking-[-0.05em] text-white [font-weight:var(--heading-weight)] lg:text-[length:var(--text-display)]"
-          />
-          {description && (
-            <motion.p
-              {...rise(introDelay + 0.2)}
-              className="mt-[1.5rem] w-[min(100%,31.25rem)] text-balance text-[length:calc(var(--text-body)*1.06)] leading-[1.35] tracking-[-0.03em] text-white/90"
-            >
-              {description}
-            </motion.p>
-          )}
-          {(primaryButton || secondaryButton) && (
-            <motion.div {...rise(introDelay + 0.32)} className="mt-[1.5rem] flex flex-wrap items-center justify-center gap-4">
-              {primaryButton && (
-                <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
-              )}
-              {secondaryButton && (
-                <a
-                  href={secondaryButton.href || "tel:3057754516"}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-2.5 font-sans text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-                >
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  <span>{secondaryButton.text}</span>
-                </a>
-              )}
-            </motion.div>
-          )}
-        </motion.div>
-
-        {scrollHint && (
+        {description && (
           <motion.p
-            {...rise(introDelay + 0.6)}
-            style={{ opacity: textOpacity }}
-            className="absolute inset-x-0 bottom-[var(--gutter)] z-[3] text-center font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.2] tracking-[-0.04em] text-white"
+            {...rise(introDelay + 0.2)}
+            className="mt-4 w-[min(100%,34rem)] text-balance text-[length:var(--text-body-lg)] leading-[1.4] tracking-[-0.02em] text-white/85"
           >
-            {scrollHint}
+            {description}
           </motion.p>
         )}
 
-        {live && <motion.div aria-hidden="true" style={{ opacity: shade }} className="pointer-events-none absolute inset-0 z-[8] bg-black" />}
+        {(primaryButton || secondaryButton) && (
+          <motion.div
+            {...rise(introDelay + 0.32)}
+            className="mt-6 flex flex-wrap items-center justify-center gap-4"
+          >
+            {primaryButton && (
+              <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
+            )}
+            {secondaryButton && (
+              <a
+                href={secondaryButton.href || "tel:3057754516"}
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-2.5 font-sans text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+              >
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                  />
+                </svg>
+                <span>{secondaryButton.text}</span>
+              </a>
+            )}
+          </motion.div>
+        )}
+      </div>
+
+      {/* 3D Product Stage with Reflection */}
+      <div className="relative z-0 mt-4 w-full h-[52svh] min-h-[360px] lg:h-[62svh] flex items-center justify-center">
+        <MirrorStage
+          modelSrc={HEADPHONES_URL}
+          glow="#1769ff"
+          tilt={5}
+          swing={35}
+          ariaLabel="3D product turning above a glossy floor mirror reflection"
+          className="h-full w-full"
+        />
       </div>
     </section>
   );
-};
-
-export default HeroColumnGrid;
+}
