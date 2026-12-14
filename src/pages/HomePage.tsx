@@ -100,7 +100,7 @@ export default function HomePage() {
           items={[
             {
               title: "24/7 Mobile Service Fleet & Emergency Response",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg?_wi=3",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243995996-p9cqqqvr.jpg?_wi=3",
               imageAlt: "High Power Electric service van equipped for 24/7 electrical response",
               href: "#contact"
             },
@@ -242,7 +242,7 @@ export default function HomePage() {
           successText="Thank you. We will reply with an estimate."
           images={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg?_wi=4",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243995996-p9cqqqvr.jpg?_wi=4",
               imageAlt: "High Power Electric service van equipped for 24/7 electrical response"
             },
             {
