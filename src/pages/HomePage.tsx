@@ -26,8 +26,8 @@ export default function HomePage() {
             text: "Call Now",
             href: "tel:3057754516"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg"
-          imageAlt="Professional electrician performing high-voltage electrical installation"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png"
+          imageAlt="High Power Electrical Services Group official 24/7 emergency service van"
           introDelay={0.5}
         />
       </div>
@@ -99,9 +99,9 @@ export default function HomePage() {
           }}
           items={[
             {
-              title: "24/7 Emergency Service & Rapid Response",
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-reviews-tablet-schematics-by-switchgear-digital-maintenance_169016-70964.jpg",
-              imageAlt: "Electrician reviews tablet schematics by switchgear digital maintenance",
+              title: "24/7 Emergency Service & Rapid Response Unit",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png",
+              imageAlt: "High Power Electrical Services Group official 24/7 service vehicle",
               href: "#contact"
             },
             {
@@ -242,8 +242,8 @@ export default function HomePage() {
           successText="Thank you. We will reply with an estimate."
           images={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-construction-worker-overalls-male-electrician-overalls_169016-66756.jpg",
-              imageAlt: "Male construction worker in overalls Male electrician in overalls"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png",
+              imageAlt: "High Power Electrical Services Group official 24/7 service van"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg?_wi=2",

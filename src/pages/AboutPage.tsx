@@ -24,11 +24,11 @@ export default function AboutPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 my-12 items-stretch">
-          <Reveal variant="fade" className="kit-card rounded-[var(--radius-card)] overflow-hidden border border-border shadow-xs">
+          <Reveal variant="fade" className="kit-card bg-card rounded-[var(--radius-card)] overflow-hidden border border-border shadow-xs flex items-center justify-center p-4">
             <Media
-              src="https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses-installation-connection-electrical-equipment_169016-5087.jpg"
-              alt="Man, an electrical technician working in a switchboard with fuses. Installation and connection of electrical equipment."
-              className="w-full h-full min-h-[380px] object-cover object-center"
+              src="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png"
+              alt="High Power Electrical Services Group official 24/7 service van"
+              className="w-full h-full min-h-[380px] object-contain object-center"
             />
           </Reveal>
 
