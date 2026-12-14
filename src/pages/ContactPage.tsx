@@ -9,8 +9,8 @@ export default function ContactPage() {
       <section className="w-[var(--container)] mx-auto py-[var(--section-space)]">
         <div className="max-w-3xl mb-12">
           <Reveal variant="up">
-            <div className="inline-block bg-accent px-2 py-1 text-accent-foreground font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase mb-4">
-              Contact Us
+            <div className="inline-block bg-[#F26522] text-white px-3 py-1 font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-bold uppercase mb-4 rounded tracking-wider">
+              High Power Electric Services Group • Est. 1991
             </div>
             <MaskedLineReveal
               tag="h1"
@@ -18,7 +18,7 @@ export default function ContactPage() {
               className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] [font-weight:var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-foreground mb-4"
             />
             <p className="text-[length:var(--text-body-lg)] text-muted-foreground leading-[1.5]">
-              We welcome inquiries for residential electrical repairs, main panel upgrades, and commercial power contracting projects across Miami Lakes and South Florida.
+              We welcome inquiries for residential electrical repairs, main panel upgrades, and commercial power contracting projects across Miami Lakes and South Florida. Serving clients with excellence since 1991.
             </p>
           </Reveal>
         </div>
@@ -130,7 +130,7 @@ export default function ContactPage() {
           <FaqGlyphRows
             label="FAQ"
             title="Frequently Asked Questions"
-            description="Quick answers about working with High Power Electric, LLC in South Florida."
+            description="Quick answers about working with High Power Electric Services Group established in 1991 in South Florida."
             button={{
               text: "Call (305) 775-4516",
               href: "tel:3057754516"
@@ -138,7 +138,7 @@ export default function ContactPage() {
             items={[
               {
                 title: "Are you fully licensed and insured?",
-                description: "Yes, High Power Electric, LLC holds Florida Electrical License EC13006261 and maintains full liability and workers' compensation coverage."
+                description: "Yes, High Power Electric Services Group holds Florida Electrical License EC13006261 and maintains full liability and workers' compensation coverage."
               },
               {
                 title: "What is your main service area?",

@@ -53,12 +53,12 @@ export default function ProjectsPage() {
       <section className="w-[var(--container)] mx-auto py-12">
         <div className="max-w-3xl mb-12">
           <Reveal variant="up">
-            <span className="font-mono text-xs uppercase tracking-wider text-accent font-semibold font-mono">Project Gallery</span>
+            <span className="font-mono text-xs uppercase tracking-wider text-[#F26522] font-bold font-mono">High Power Electric Services Group • Est. 1991</span>
             <h1 className="text-[length:var(--text-h1)] font-bold text-foreground mt-2 mb-4">
               Featured Electrical Contracting Work
             </h1>
             <p className="text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
-              Explore recent electrical installations, panel upgrades, and commercial power buildouts completed across Miami Lakes and South Florida by High Power Electric, LLC.
+              Explore recent electrical installations, panel upgrades, and commercial power buildouts completed across Miami Lakes and South Florida by <strong className="text-[#0047AB]">High Power</strong> <strong className="text-[#F26522]">Electric</strong> Services Group, established in 1991.
             </p>
           </Reveal>
         </div>

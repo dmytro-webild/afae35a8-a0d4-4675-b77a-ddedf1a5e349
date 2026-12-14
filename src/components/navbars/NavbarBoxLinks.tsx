@@ -31,8 +31,8 @@ const DEFAULT_ITEMS: NavItem[] = [
 ];
 
 const NavbarBoxLinks = ({
-  brand = "High Power Electric",
-  logoSrc,
+  brand = "High Power Electric Services Group",
+  logoSrc = "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797247488822-jluk4y40.jpg",
   navItems = DEFAULT_ITEMS,
   primaryButton = { text: "Request Estimate", href: "/contact" },
   secondaryButton,
@@ -48,18 +48,21 @@ const NavbarBoxLinks = ({
   return (
     <>
       <motion.nav
-        aria-label="Main"
+        aria-label="Main navigation"
         initial={reduce ? false : { opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: EXPO_OUT, delay: introDelay }}
         className="fixed inset-x-0 top-[1.25rem] z-50 flex justify-center px-[var(--gutter)] lg:top-[2.25rem]"
       >
-        <div className="flex w-full max-w-[68rem] items-center justify-between gap-[clamp(0.75rem,1.6vw,1.5rem)] rounded-[var(--radius)] bg-deep/90 p-[0.5rem] pl-[1.25rem] pr-[0.75rem] text-deep-foreground shadow-2xl backdrop-blur-[24px] lg:p-[0.875rem] lg:pl-[1.5rem]">
-          <a href="/" className="flex min-w-0 shrink-0 items-center gap-[0.5rem]">
+        <div className="flex w-full max-w-[68rem] items-center justify-between gap-[clamp(0.75rem,1.6vw,1.5rem)] rounded-[var(--radius)] bg-deep/90 p-[0.5rem] pl-[1.25rem] pr-[0.75rem] text-deep-foreground shadow-2xl backdrop-blur-[24px] border border-white/10 lg:p-[0.875rem] lg:pl-[1.5rem]">
+          <a href="/" className="flex min-w-0 shrink-0 items-center gap-[0.75rem]">
             {logoSrc ? (
-              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.6rem] w-auto max-w-[9rem] object-contain" />
+              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2.2rem] w-auto max-w-[13rem] object-contain rounded bg-white/95 px-1.5 py-0.5" />
             ) : (
-              <p className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-medium leading-none tracking-[-0.03em] pb-[0.2em] -mb-[0.2em]">{brand}</p>
+              <p className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold leading-none tracking-[-0.03em]">
+                <span className="text-[#0047AB]">High Power</span>{" "}
+                <span className="text-[#F26522]">Electric</span>
+              </p>
             )}
           </a>
 
@@ -67,7 +70,10 @@ const NavbarBoxLinks = ({
             <ul className="hidden min-w-0 items-center gap-[clamp(0.875rem,1.4vw,1.25rem)] lg:flex">
               {navItems.map((item, i) => (
                 <li key={`${i}-${item.href}`}>
-                  <a href={item.href} className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-medium tracking-[0.1em] uppercase leading-none transition-colors duration-300 hover:text-accent">
+                  <a
+                    href={item.href}
+                    className="whitespace-nowrap font-mono text-[0.8125rem] font-medium tracking-[0.1em] uppercase leading-none transition-colors duration-300 hover:text-accent"
+                  >
                     {item.name}
                   </a>
                 </li>
@@ -91,7 +97,7 @@ const NavbarBoxLinks = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((value) => !value)}
-              className={`flex size-[3rem] flex-col items-center justify-center gap-[0.3rem] rounded-[var(--radius)] bg-white/10 lg:hidden ${primaryButton ? "sm:size-[2.625rem]" : ""}`}
+              className={`flex size-[3rem] flex-col items-center justify-center gap-[0.3rem] rounded-[var(--radius)] bg-white/10 lg:hidden cursor-pointer ${primaryButton ? "sm:size-[2.625rem]" : ""}`}
             >
               <div aria-hidden="true" className={`h-px w-[1.1rem] bg-current transition-transform duration-300 ${open ? "translate-y-[calc(0.15rem+0.5px)] rotate-45" : ""}`} />
               <div aria-hidden="true" className={`h-px w-[1.1rem] bg-current transition-transform duration-300 ${open ? "-translate-y-[calc(0.15rem+0.5px)] -rotate-45" : ""}`} />
@@ -126,7 +132,12 @@ const NavbarBoxLinks = ({
             className="fixed inset-y-0 right-0 z-[70] flex w-[min(100%,26rem)] flex-col bg-deep/95 p-[var(--gutter)] pt-[1.5625rem] text-deep-foreground backdrop-blur-[30px] lg:hidden"
           >
             <div className="flex justify-end">
-              <button type="button" onClick={() => setOpen(false)} aria-label={closeText} className={`flex size-[3rem] items-center justify-center rounded-[var(--radius)] bg-white/10 ${primaryButton ? "sm:size-[2.625rem]" : ""}`}>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={closeText}
+                className={`flex size-[3rem] items-center justify-center rounded-[var(--radius)] bg-white/10 cursor-pointer ${primaryButton ? "sm:size-[2.625rem]" : ""}`}
+              >
                 <div aria-hidden="true" className="relative size-[1.1rem]">
                   <div className="absolute left-0 top-1/2 h-px w-full rotate-45 bg-current" />
                   <div className="absolute left-0 top-1/2 h-px w-full -rotate-45 bg-current" />
@@ -141,7 +152,7 @@ const NavbarBoxLinks = ({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, ease: EXPO_OUT, delay: 0.15 + i * 0.05 }}
                 >
-                  <a href={item.href} onClick={() => setOpen(false)} className="block text-[length:var(--text-h3)] leading-[1.2] tracking-[-0.02em] hover:text-accent [overflow-wrap:anywhere]">
+                  <a href={item.href} onClick={() => setOpen(false)} className="block font-mono text-[length:var(--text-h3)] leading-[1.2] tracking-[-0.02em] hover:text-accent [overflow-wrap:anywhere]">
                     {item.name}
                   </a>
                 </motion.li>

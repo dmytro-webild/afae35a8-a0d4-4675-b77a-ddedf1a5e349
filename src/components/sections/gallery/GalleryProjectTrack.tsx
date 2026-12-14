@@ -34,32 +34,32 @@ const DEFAULT_ITEMS: Project[] = [
   },
   {
     title: "Commercial Lighting Upgrade",
-    imageSrc: "https://img.b2bpic.net/free-photo/fantastic-mosque-architecture-islamic-new-year-celebration_23-2151457446.jpg",
-    imageAlt: "Fantastic mosque architecture for islamic new year celebration",
+    imageSrc: "https://img.b2bpic.net/free-photo/crescent-masjid-mountain-marbles-light-tourists_1142-1056.jpg",
+    imageAlt: "crescent masjid mountain marbles light tourists",
     href: "#contact",
   },
   {
     title: "Industrial Distribution Panel",
-    imageSrc: "https://img.b2bpic.net/free-photo/electrical-technician-looking-focused-while-working-switchboard-with-fuses_169016-23714.jpg",
-    imageAlt: "Electrical technician looking focused while working in a switchboard with fuses",
+    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg?_wi=1",
+    imageAlt: "Male electrician working in electrical panel male electrician in overalls",
     href: "#contact",
   },
   {
     title: "Office Power Infrastructure",
-    imageSrc: "https://img.b2bpic.net/free-photo/modern-business-skyscraper-with-metal-bars_1127-2184.jpg",
-    imageAlt: "Modern business skyscraper with metal bars",
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-modern-architectonical-structure-design_122409-28.jpg?_wi=1",
+    imageAlt: "Low angle modern architectonical structure design",
     href: "#contact",
   },
   {
     title: "Circuit Breaker Retrofit",
-    imageSrc: "https://img.b2bpic.net/free-photo/electric-machines-switches-isolated-white-close-up-connect-marker-cable-device_169016-4123.jpg",
-    imageAlt: "electric machines, switches, isolated on white, close-up, connect marker cable to the device",
+    imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg?_wi=1",
+    imageAlt: "Electrical panel with fuses and contactors closeup",
     href: "#contact",
   },
   {
     title: "High Voltage Service Panel",
-    imageSrc: "https://img.b2bpic.net/free-photo/mechanic-holding-digital-tablet_107420-95942.jpg",
-    imageAlt: "Mechanic holding digital tablet",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-52856.jpg?_wi=1",
+    imageAlt: "Man an electrical working in a switchboard with fuses uses a tablet",
     href: "#contact",
   },
 ];
@@ -83,7 +83,7 @@ export default function GalleryProjectTrack({
           {label && (
             <div className="flex items-center gap-2">
               <div aria-hidden="true" className="size-2 rounded-full bg-accent" />
-              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.18em] text-muted-foreground">{label}</p>
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{label}</p>
             </div>
           )}
           <TerminalTitleSweep
@@ -131,7 +131,7 @@ export default function GalleryProjectTrack({
                   </TerminalReveal>
 
                   <div className="mt-4 flex items-center justify-between gap-3 border-t border-foreground/15 pt-3">
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                       <span>{pad(index + 1)}</span> • Electrical
                     </p>
                   </div>

@@ -49,7 +49,7 @@ export default function CtaPlusBand({
           text={title}
           from="rgba(5,36,36,0.3)"
           flash="#ffffff"
-          final="#052424"
+          final="#0B0F19"
           className="max-w-[18ch] text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] font-normal leading-[1] tracking-[-0.04em] text-deep"
         />
 
@@ -72,7 +72,7 @@ export default function CtaPlusBand({
             {secondaryButton && (
               <a
                 href={secondaryButton.href || "#gallery"}
-                className="btn-secondary min-h-[3.25rem] bg-deep/10 px-8 tracking-[0.125rem] text-deep before:bg-deep hover:text-accent focus-visible:text-accent"
+                className="btn-secondary min-h-[3.25rem] bg-deep/10 px-8 tracking-[0.125rem] text-deep before:bg-deep hover:text-white focus-visible:text-white"
               >
                 <p className="btn-label">{secondaryButton.text}</p>
               </a>

@@ -6,10 +6,11 @@ import NameWipeLoader from "@/components/showcase/NameWipeLoader";
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="solid" data-card="default" data-pattern="none">
-      <NameWipeLoader name="High Power Electric" />
+      <NameWipeLoader name="High Power Electric Services Group" />
       <header data-webild-section="Header">
         <NavbarBoxLinks
-          brand="High Power Electric"
+          brand="High Power Electric Services Group"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797247488822-jluk4y40.jpg"
           navItems={[
             {
               name: "Home",
@@ -52,11 +53,12 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterLimeWordmark
-          description="Professional residential and commercial electrical contracting solutions in Miami Lakes and South Florida. License EC13006261."
+          description="High Power Electric Services Group established in 1991. Professional residential and commercial electrical contracting solutions in Miami Lakes and South Florida. License EC13006261."
           primaryButton={{
             text: "Request Estimate",
             href: "/contact"
           }}
+          logoSrc="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797247488822-jluk4y40.jpg"
           columns={[
             {
               title: "Pages",
@@ -117,10 +119,10 @@ export default function Layout() {
               ]
             }
           ]}
-          wordmark="High Power Electric"
+          wordmark="High Power Electric Services Group"
           city="Miami Lakes, FL"
           timeZone="America/New_York"
-          copyright="©2026 High Power Electric, LLC. All rights reserved."
+          copyright="©2026 High Power Electric Services Group. All rights reserved. Established in 1991."
         />
       </footer>
     </div>

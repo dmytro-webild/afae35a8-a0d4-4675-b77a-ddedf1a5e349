@@ -9,8 +9,8 @@ export default function ResidentialPage() {
       <section className="w-[var(--container)] mx-auto py-[var(--section-space)]">
         <div className="max-w-3xl mb-12">
           <Reveal variant="up">
-            <div className="inline-block bg-accent px-2 py-1 text-accent-foreground font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase mb-4">
-              Residential Services
+            <div className="inline-block bg-[#F26522] text-white px-3 py-1 font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-bold uppercase mb-4 rounded tracking-wider">
+              High Power Electric Services Group • Est. 1991
             </div>
             <MaskedLineReveal
               tag="h1"
@@ -18,7 +18,7 @@ export default function ResidentialPage() {
               className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] [font-weight:var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-foreground mb-4"
             />
             <p className="text-[length:var(--text-body-lg)] text-muted-foreground leading-[1.5]">
-              High Power Electric, LLC provides safe, dependable residential electrical services for homeowners across Miami Lakes and South Florida. From main breaker panel upgrades to custom interior lighting and EV charging stations.
+              <strong className="text-[#0047AB]">High Power</strong> <strong className="text-[#F26522]">Electric</strong> Services Group, established in 1991, provides safe, dependable residential electrical services for homeowners across Miami Lakes and South Florida. From main breaker panel upgrades to custom interior lighting and EV charging stations.
             </p>
           </Reveal>
         </div>

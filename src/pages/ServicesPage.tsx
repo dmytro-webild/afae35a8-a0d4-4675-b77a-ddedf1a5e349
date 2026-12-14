@@ -96,8 +96,8 @@ export default function ServicesPage() {
       <section className="w-[var(--container)] mx-auto py-[var(--section-space)]">
         <div className="max-w-3xl mb-12">
           <Reveal variant="up">
-            <div className="inline-block bg-accent px-2 py-1 text-accent-foreground font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase mb-4">
-              Services Overview
+            <div className="inline-block bg-[#0047AB] text-white px-3 py-1 font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-bold uppercase mb-4 rounded tracking-wider">
+              High Power Electric Services Group • Est. 1991
             </div>
             <MaskedLineReveal
               tag="h1"
@@ -105,7 +105,7 @@ export default function ServicesPage() {
               className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] [font-weight:var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-foreground mb-4"
             />
             <p className="text-[length:var(--text-body-lg)] text-muted-foreground leading-[1.5]">
-              High Power Electric, LLC delivers licensed, high-precision electrical contracting services across South Florida. From complex commercial distribution panels to residential panel upgrades and emergency troubleshooting.
+              <strong className="text-[#0047AB]">High Power</strong> <strong className="text-[#F26522]">Electric</strong> Services Group, established in 1991, delivers licensed, high-precision electrical contracting services across South Florida. From complex commercial distribution panels to residential panel upgrades and emergency troubleshooting.
             </p>
           </Reveal>
         </div>

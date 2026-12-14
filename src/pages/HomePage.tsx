@@ -12,7 +12,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroColumnGrid" data-webild-section-id="HeroColumnGrid-1" data-section="hero" data-scene>
         <HeroColumnGrid
           title="Powering Projects. Connecting Possibilities."
-          description="Professional electrical contracting solutions for residential and commercial projects in South Florida. License EC13006261."
+          description="High Power Electric Services Group established in 1991. Professional electrical contracting solutions for residential and commercial projects in South Florida. License EC13006261."
           primaryButton={{
             text: "Request an Estimate",
             href: "/contact"
@@ -204,7 +204,7 @@ export default function HomePage() {
           items={[
             {
               title: "Are you fully licensed and insured?",
-              description: "Yes, High Power Electric, LLC is a professional electrical contractor operating under Florida license EC13006261."
+              description: "Yes, High Power Electric Services Group (established in 1991) is a professional electrical contractor operating under Florida license EC13006261."
             },
             {
               title: "What areas in South Florida do you serve?",
