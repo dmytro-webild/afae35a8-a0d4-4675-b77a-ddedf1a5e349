@@ -103,7 +103,7 @@ export default function ContactPage() {
           successText="Thank you. We will review your request and reply promptly."
           images={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png?_wi=1",
               imageAlt: "High Power Electrical Services Group official 24/7 service van"
             },
             {
