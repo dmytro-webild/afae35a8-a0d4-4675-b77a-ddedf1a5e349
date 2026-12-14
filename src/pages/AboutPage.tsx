@@ -26,9 +26,9 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 my-12 items-stretch">
           <Reveal variant="fade" className="kit-card rounded-[var(--radius-card)] overflow-hidden border border-border shadow-xs">
             <Media
-              src="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg"
+              src="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243995996-p9cqqqvr.jpg"
               alt="High Power Electric 24/7 service fleet vehicle"
-              className="w-full h-full min-h-[380px] object-cover"
+              className="w-full h-full min-h-[380px] object-cover object-center"
             />
           </Reveal>
 
