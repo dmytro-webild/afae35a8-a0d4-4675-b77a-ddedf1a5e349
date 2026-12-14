@@ -5,7 +5,7 @@ import CtaPlusBand from "@/components/sections/statement/CtaPlusBand";
 const PROJECTS_LIST = [
   {
     title: "24/7 Service Fleet & Rapid Response Unit",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg?_wi=5",
     imageAlt: "High Power Electric service van equipped for emergency electrical response",
     href: "/contact"
   },
@@ -17,19 +17,19 @@ const PROJECTS_LIST = [
   },
   {
     title: "Industrial Main Power Distribution Panel",
-    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg?_wi=2",
     imageAlt: "Industrial distribution panel installed by electrician",
     href: "/contact"
   },
   {
     title: "Corporate Office Electrical Infrastructure",
-    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-modern-architectonical-structure-design_122409-28.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-modern-architectonical-structure-design_122409-28.jpg?_wi=2",
     imageAlt: "Corporate facility office power cabling and structural wiring",
     href: "/contact"
   },
   {
     title: "Residential 200A Breaker Panel Upgrade",
-    imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg?_wi=2",
     imageAlt: "Upgraded residential breaker panel with new contactors and surge protector",
     href: "/contact"
   },
@@ -41,7 +41,7 @@ const PROJECTS_LIST = [
   },
   {
     title: "High-Voltage Switchboard Diagnostic Inspection",
-    imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-52856.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-52856.jpg?_wi=2",
     imageAlt: "Licensed electrician using diagnostic tablet on high voltage switchboard",
     href: "/contact"
   }
