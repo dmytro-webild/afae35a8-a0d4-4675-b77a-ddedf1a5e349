@@ -5,38 +5,38 @@ import CtaPlusBand from "@/components/sections/statement/CtaPlusBand";
 const PROJECTS_LIST = [
   {
     title: "24/7 Emergency Service & Rapid Response",
-    imageSrc: "https://img.b2bpic.net/free-photo/woman-electrician-uses-tablet-near-switchboard-digital-diagnostics_169016-71250.jpg",
-    imageAlt: "Woman electrician uses tablet near a switchboard digital diagnostics",
+    imageSrc: "https://img.b2bpic.net/free-photo/builder-man-shirt-uniform-looking-smartphone-with-hand-cheek-looking-surprised-front-view_176474-14037.jpg",
+    imageAlt: "Builder man in shirt, uniform looking at smartphone with hand on cheek and looking surprised , front view.",
     href: "/contact"
   },
   {
     title: "Commercial Architectural Lighting Retrofit",
-    imageSrc: "https://img.b2bpic.net/free-photo/exterior-modern-buildings_1127-3168.jpg",
-    imageAlt: "Commercial office building exterior illuminated with modern LED lighting",
+    imageSrc: "https://img.b2bpic.net/free-photo/hallway-hotel_23-2149397565.jpg",
+    imageAlt: "Hallway of a hotel",
     href: "/contact"
   },
   {
     title: "Industrial Main Power Distribution Panel",
-    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg?_wi=2",
-    imageAlt: "Industrial distribution panel installed by electrician",
+    imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-51919.jpg",
+    imageAlt: "Electrical panel with fuses and contactors closeup",
     href: "/contact"
   },
   {
     title: "Corporate Office Electrical Infrastructure",
-    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-modern-architectonical-structure-design_122409-28.jpg?_wi=2",
-    imageAlt: "Corporate facility office power cabling and structural wiring",
+    imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-23724.jpg",
+    imageAlt: "Electrical panel with fuses and contactors closeup",
     href: "/contact"
   },
   {
     title: "Residential 200A Breaker Panel Upgrade",
-    imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg?_wi=2",
-    imageAlt: "Upgraded residential breaker panel with new contactors and surge protector",
+    imageSrc: "https://img.b2bpic.net/free-photo/selective-focus-greyscale-shot-powerlines-connections-transformer_181624-22485.jpg",
+    imageAlt: "Selective Focus Greyscale Shot of Powerlines, Connections, and Transformer",
     href: "/contact"
   },
   {
     title: "Retail Complex Emergency Power & Lighting",
-    imageSrc: "https://img.b2bpic.net/free-photo/glass-skyscraper-against-blue-sky-view-from-bottom_93675-134915.jpg",
-    imageAlt: "Retail center exterior glass facade and lighting",
+    imageSrc: "https://img.b2bpic.net/free-photo/hallway-building_23-2149397602.jpg",
+    imageAlt: "Hallway of a building",
     href: "/contact"
   },
   {
