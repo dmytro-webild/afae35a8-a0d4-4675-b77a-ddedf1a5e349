@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { CustomEase } from "gsap/CustomEase";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 gsap.registerPlugin(CustomEase);
 
@@ -56,11 +57,12 @@ const NameWipeLoader = ({ name, onComplete, className }: NameWipeLoaderProps) =>
       <div data-cover className="absolute inset-0 bg-background" />
       <div data-panel aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center bg-[#0B0F19] px-5 text-white">
         <div className="overflow-hidden max-w-[90vw] text-center">
-          <div data-name className="font-[family-name:var(--font-heading)] pb-[0.12em] text-center text-[clamp(2.2rem,6vw,6.5rem)] leading-[0.95] tracking-[-0.04em] font-extrabold uppercase">
-            <span className="text-[#0047AB]">HIGH POWER</span>{" "}
-            <span className="text-[#F26522]">ELECTRIC</span>
-            <span className="block mt-3 text-xs sm:text-sm font-mono tracking-[0.25em] text-white/80 font-normal">
-              SERVICES GROUP • EST. 1991
+          <div data-name className="flex flex-col items-center justify-center gap-4 py-2">
+            <div className="rounded-2xl bg-white px-8 py-5 shadow-2xl border border-white/20">
+              <BrandLogo className="h-14 sm:h-20 md:h-24 w-auto max-w-[85vw]" />
+            </div>
+            <span className="block text-xs sm:text-sm font-mono tracking-[0.25em] text-white/90 font-semibold uppercase">
+              SERVICES GROUP • EST. 1991 • LIC #EC13006261
             </span>
           </div>
         </div>

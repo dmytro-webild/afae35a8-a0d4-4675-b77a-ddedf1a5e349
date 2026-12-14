@@ -53,7 +53,7 @@ export default function HeroColumnGrid({
           >
             <div aria-hidden="true" className="size-2 bg-accent rounded-full animate-pulse" />
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white">
-              <span className="text-[#3b82f6]">HIGH POWER</span>{" "}
+              <span className="text-[#0047AB]">HIGH POWER</span>{" "}
               <span className="text-accent">ELECTRIC</span>{" "}
               <span>SERVICES GROUP</span> • EST. 1991 • LIC #EC13006261
             </p>
