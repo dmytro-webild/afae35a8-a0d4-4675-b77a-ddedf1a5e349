@@ -1,10 +1,10 @@
-import { useState } from "react";
+"use client";
+
+import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
-import HydraArrowPill from "@/components/kit/HydraArrowPill";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -20,144 +20,139 @@ type FaqGlyphRowsProps = {
   className?: string;
 };
 
-const wipe = [0.65, 0, 0.35, 1] as const;
-
 const defaults: Question[] = [
-  { title: "What kind of sites do you build on?", description: "Industrial roofs, brownfield land and coastal plots near heavy users. We assess grid access, ground and permits before any design work starts." },
-  { title: "Do we need to pay for the installation?", description: "Not always. Under a power purchase agreement we finance, build and run the plant, and you pay only for the energy it delivers." },
-  { title: "How long does a project take?", description: "A rooftop array runs about four months from survey to power. Larger wind and storage sites take one to two years, mostly for permits." },
-  { title: "Who runs the plant once it is live?", description: "Our operations team in Rotterdam monitors every site around the clock and handles maintenance, repairs and yearly reporting." },
-  { title: "Can storage keep our plant running at night?", description: "Yes. Battery systems are sized to your load profile so stored power covers evening peaks and short grid outages." },
+  {
+    title: "Are you fully licensed and insured?",
+    description: "Yes, High Power Electric, LLC is a professional electrical contractor operating under Florida license EC13006261.",
+  },
+  {
+    title: "What areas in South Florida do you serve?",
+    description: "We are based in Miami Lakes, FL 33018, and serve residential and commercial clients across the surrounding South Florida region.",
+  },
+  {
+    title: "Do you offer emergency electrical services?",
+    description: "Please call our main office line at (305) 775-4516 to check current availability for urgent electrical assistance.",
+  },
+  {
+    title: "How do I request a project estimate?",
+    description: "You can complete our online estimate request form or contact Jesus Colina directly by phone or email at jcolina@hpowerelectric.com.",
+  },
+  {
+    title: "Do you handle both commercial and residential projects?",
+    description: "Yes, we provide specialized electrical contracting services for both residential properties and commercial facilities.",
+  },
+  {
+    title: "What details should I include with my inquiry?",
+    description: "Please share your project address, contact information, property type, and a description of the electrical work required.",
+  },
 ];
 
-const FaqGlyphRows = ({
+export default function FaqGlyphRows({
   label = "FAQ",
-  title = "Questions we hear most",
-  description = "Straight answers on sites, financing and running a plant with us.",
-  button = { text: "Contact us", href: "#contact" },
+  title = "Common Questions",
+  description = "Get answers regarding our electrical contracting services, state licensing, and South Florida service area.",
+  button = { text: "Request Estimate", href: "#contact" },
   items = defaults,
   ariaLabel,
   className,
-}: FaqGlyphRowsProps) => {
-  const [open, setOpen] = useState(0);
+}: FaqGlyphRowsProps) {
+  const uid = useId();
   const reduce = useReducedMotion();
-  const kit = useKitMotion();
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "FAQ"} className={cn("relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(1.5rem,3vw,3rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-[clamp(2rem,5vw,6rem)]">
-        <div className="flex flex-col items-start gap-[clamp(1rem,1.6vw,1.5rem)] lg:sticky lg:top-[6rem] lg:self-start">
+    <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-12 lg:grid-cols-12">
+        <div className="flex min-w-0 flex-col lg:sticky lg:top-[8rem] lg:col-span-5 lg:self-start">
           {label && (
-            <motion.div
-              initial={reduce ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: kit.fast, ease: wipe }}
-              className="origin-left bg-accent px-[0.5rem] py-[0.25rem] text-accent-foreground"
-            >
-              <motion.p
-                initial={reduce ? false : { opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: kit.fast, delay: kit.fast }}
-                className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase"
-              >
-                {label}
-              </motion.p>
-            </motion.div>
+            <div className="flex items-center gap-2 mb-2">
+              <div aria-hidden="true" className="size-2 rounded-full bg-accent" />
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.18em] text-muted-foreground">{label}</p>
+            </div>
           )}
-          {title && (
-            <MaskedLineReveal
-              tag="h2"
-              text={title}
-              stagger={0.06}
-              duration={kit.base}
-              ease={kit.ease}
-              className="max-w-[12em] text-balance text-[length:var(--text-h2)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
-            />
-          )}
+          <TerminalTitleSweep
+            text={title}
+            className="max-w-[16em] text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] font-normal leading-none tracking-[-0.04em] text-foreground"
+          />
           {description && (
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: "1rem" }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-              className="max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
-            >
-              {description}
-            </motion.p>
+            <p className="mt-4 max-w-[36rem] text-balance font-[family-name:var(--font-body)] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{description}</p>
           )}
+
           {button && (
             <motion.div
-              initial={reduce ? false : { opacity: 0, y: "1rem" }}
+              initial={reduce ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-              className="mt-[0.5rem]"
+              transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: 0.2 }}
+              className="relative mt-8 max-w-[26rem] rounded-[var(--radius-card)] bg-card p-6 text-card-foreground border border-border/50"
             >
-              <HydraArrowPill text={button.text} href={button.href} tone="deep" />
+              <div aria-hidden="true" className="absolute bottom-[calc(100%-1px)] left-[16%] right-[16%] h-[0.75rem] bg-card [clip-path:polygon(0.75rem_0,calc(100%-0.75rem)_0,100%_100%,0_100%)]" />
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground font-semibold">Have more questions?</p>
+              <p className="mt-2 font-[family-name:var(--font-heading)] text-lg text-foreground font-medium">Contact our Miami Lakes office directly for tailored estimates.</p>
+              <a href={button.href} className="btn-primary mt-4 min-h-[2.875rem] w-full tracking-[0.125rem]">
+                <p className="btn-label">{button.text}</p>
+              </a>
             </motion.div>
           )}
         </div>
-        <ul className="flex flex-col">
+
+        <ul className="min-w-0 lg:col-span-7 lg:col-start-6">
           {items.map((item, index) => {
             const isOpen = open === index;
             return (
-              <li key={index} className="relative">
-                <motion.div
-                  aria-hidden="true"
-                  initial={reduce ? false : { scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: kit.slow, ease: wipe, delay: Math.min(index, 6) * 0.05 }}
-                  className="absolute inset-x-0 top-0 h-px origin-left bg-border"
-                />
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpen(isOpen ? -1 : index)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-[1rem] py-[clamp(1.25rem,2vw,1.75rem)] text-left"
-                >
-                  <p className="min-w-0 text-balance text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.02em] [font-family:var(--font-heading)] [overflow-wrap:anywhere]">{item.title}</p>
-                  <motion.div
-                    aria-hidden="true"
-                    animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={{ duration: reduce ? 0 : kit.base, ease: kit.ease }}
-                    className="grid size-[2.25rem] shrink-0 place-items-center rounded-full bg-input text-foreground"
+              <motion.li
+                key={index}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1], delay: Math.min(index, 6) * 0.05 }}
+                className="relative border-b border-border/60"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    id={`${uid}-q${index}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`${uid}-a${index}`}
+                    onClick={() => setOpen(isOpen ? null : index)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left font-[family-name:var(--font-heading)] text-lg font-medium tracking-tight text-foreground outline-none transition-colors hover:text-accent focus-visible:ring-2"
                   >
-                    <svg viewBox="0 0 16 16" className="size-[0.875rem]" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
-                      <path d="M8 2.5v11M2.5 8h11" />
-                    </svg>
-                  </motion.div>
-                </button>
+                    <span>{item.title}</span>
+                    <div
+                      aria-hidden="true"
+                      className={cn(
+                        "relative size-5 shrink-0 text-foreground transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)]",
+                        isOpen && "rotate-45 text-accent"
+                      )}
+                    >
+                      <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-current" />
+                      <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-current" />
+                    </div>
+                  </button>
+                </h3>
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
-                      initial={reduce ? false : { height: 0 }}
-                      animate={{ height: "auto" }}
-                      exit={reduce ? undefined : { height: 0 }}
-                      transition={{ duration: kit.base, ease: kit.ease }}
+                      id={`${uid}-a${index}`}
+                      role="region"
+                      aria-labelledby={`${uid}-q${index}`}
+                      initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
                       className="overflow-hidden"
                     >
-                      <motion.p
-                        initial={reduce ? false : { opacity: 0, y: "1rem" }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-                        className="max-w-[40rem] pb-[clamp(1.25rem,2vw,1.75rem)] pr-[3.25rem] text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
-                      >
+                      <p className="max-w-[40em] pb-5 pr-8 font-[family-name:var(--font-body)] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
                         {item.description}
-                      </motion.p>
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
-                {index === items.length - 1 && <div aria-hidden="true" className="h-px w-full bg-border" />}
-              </li>
+              </motion.li>
             );
           })}
         </ul>
       </div>
     </section>
   );
-};
-
-export default FaqGlyphRows;
+}

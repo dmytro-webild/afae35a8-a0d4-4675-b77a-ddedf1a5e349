@@ -1,8 +1,10 @@
+"use client";
+
 import { motion, useReducedMotion } from "motion/react";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import HydraArrowPill from "@/components/kit/HydraArrowPill";
+import TerminalNotch from "@/components/kit/TerminalNotch";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 import MirrorStage from "@/components/showcase/MirrorStage";
-import { HEADPHONES_URL } from "@/components/kit/headphoneModel";
+import Media from "@/components/kit/Media";
 
 type Cta = { text: string; href?: string };
 
@@ -13,106 +15,134 @@ type HeroColumnGridProps = {
   secondaryButton?: Cta;
   imageSrc?: string;
   imageAlt?: string;
+  videoSrc?: string;
   scrollHint?: string;
   introDelay?: number;
   ariaLabel?: string;
   className?: string;
 };
 
-const EASE_OUT = [0.19, 1, 0.22, 1] as const;
+const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
+
+const ATTACHED_MODEL_URL = "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/models/61d18d47-051b-48c6-8b62-1befd5583924.glb";
 
 export default function HeroColumnGrid({
   title = "Powering Projects. Connecting Possibilities.",
   description = "Professional electrical contracting solutions for residential and commercial projects in South Florida. License EC13006261.",
   primaryButton = { text: "Request an Estimate", href: "/contact" },
   secondaryButton = { text: "Call Now", href: "tel:3057754516" },
-  introDelay = 0.3,
+  imageSrc = "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png?_wi=2",
+  imageAlt = "High Power Electrical Services Group official 24/7 emergency service van",
+  introDelay = 0.2,
   ariaLabel,
   className = "",
 }: HeroColumnGridProps) {
   const reduce = !!useReducedMotion();
-  const live = !reduce;
-
-  const rise = (delay: number) =>
-    live
-      ? {
-          initial: { opacity: 0, y: "1.25rem" },
-          animate: { opacity: 1, y: "0rem" },
-          transition: { duration: 1.1, ease: EASE_OUT, delay },
-        }
-      : {};
 
   return (
     <section
       aria-label={ariaLabel || "Hero section"}
-      className={`relative min-h-svh w-full bg-deep text-white flex flex-col justify-between overflow-hidden pt-20 pb-8 ${className}`}
+      className={`relative z-[2] bg-background text-deep-foreground ${className}`}
     >
-      {/* Background Subtle Radial Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(23,105,255,0.18),transparent_65%)]"
-      />
-
-      {/* Hero Header Content */}
-      <div className="relative z-10 mx-auto flex w-[var(--container)] flex-col items-center text-center pt-6 lg:pt-10">
-        <MaskedLineReveal
-          tag="h1"
-          text={title}
-          immediate
-          delay={introDelay}
-          stagger={0.1}
-          duration={1.1}
-          className="w-[min(100%,48rem)] text-balance text-center font-[family-name:var(--font-heading)] text-[length:calc(var(--text-display)*1.1)] leading-[1.1] tracking-[-0.04em] text-white [font-weight:var(--heading-weight)]"
-        />
-
-        {description && (
-          <motion.p
-            {...rise(introDelay + 0.2)}
-            className="mt-4 w-[min(100%,34rem)] text-balance text-[length:var(--text-body-lg)] leading-[1.4] tracking-[-0.02em] text-white/85"
-          >
-            {description}
-          </motion.p>
-        )}
-
-        {(primaryButton || secondaryButton) && (
+      <TerminalNotch bottom={{}} className="bg-deep pt-28 pb-16 lg:pt-36 lg:pb-24 text-white">
+        <div className="mx-auto w-[var(--container)] flex flex-col items-center text-center">
+          {/* Section Label */}
           <motion.div
-            {...rise(introDelay + 0.32)}
-            className="mt-6 flex flex-wrap items-center justify-center gap-4"
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay }}
+            className="mb-4 flex items-center gap-2"
           >
-            {primaryButton && (
-              <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
-            )}
-            {secondaryButton && (
-              <a
-                href={secondaryButton.href || "tel:3057754516"}
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-2.5 font-sans text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-              >
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                  />
-                </svg>
-                <span>{secondaryButton.text}</span>
-              </a>
+            <div aria-hidden="true" className="size-2 bg-accent rounded-full" />
+            <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.18em] text-white/80">
+              Licensed Electrical Contractor • EC13006261
+            </p>
+          </motion.div>
+
+          {/* Heading */}
+          <TerminalTitleSweep
+            tag="h1"
+            text={title}
+            from="rgba(255,255,255,0.25)"
+            flash="var(--accent)"
+            final="#ffffff"
+            delay={introDelay + 0.1}
+            className="max-w-[16em] font-[family-name:var(--font-heading)] text-[length:var(--text-display)] font-normal leading-[0.98] tracking-[-0.04em] text-white text-balance"
+          />
+
+          {/* Description */}
+          {description && (
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: EXPO_OUT, delay: introDelay + 0.3 }}
+              className="mt-6 max-w-[36rem] text-balance font-[family-name:var(--font-body)] text-[length:var(--text-body-lg)] leading-[1.4] text-white/80"
+            >
+              {description}
+            </motion.p>
+          )}
+
+          {/* Buttons */}
+          {(primaryButton || secondaryButton) && (
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: EXPO_OUT, delay: introDelay + 0.45 }}
+              className="mt-8 flex flex-wrap items-center justify-center gap-3"
+            >
+              {primaryButton && (
+                <a href={primaryButton.href || "/contact"} className="btn-primary min-h-[3.25rem] px-8 tracking-[0.125rem]">
+                  <p className="btn-label">{primaryButton.text}</p>
+                </a>
+              )}
+              {secondaryButton && (
+                <a href={secondaryButton.href || "tel:3057754516"} className="btn-secondary min-h-[3.25rem] bg-white/10 text-white hover:text-accent px-8 tracking-[0.125rem]">
+                  <p className="btn-label">{secondaryButton.text}</p>
+                </a>
+              )}
+            </motion.div>
+          )}
+
+          {/* Media / 3D Model Stage below text */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, ease: EXPO_OUT, delay: introDelay + 0.5 }}
+            className="mt-12 w-full max-w-[64rem] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+          >
+            {/* 3D Model */}
+            <div className="lg:col-span-7 h-[380px] sm:h-[420px] rounded-[var(--radius-card)] overflow-hidden bg-white/5 border border-white/10 p-2 shadow-2xl">
+              <MirrorStage
+                modelSrc={ATTACHED_MODEL_URL}
+                glow="#abff02"
+                tilt={4}
+                swing={25}
+                ariaLabel="3D Electrical equipment representation"
+                className="size-full"
+              />
+            </div>
+
+            {/* Service Vehicle Photo Frame */}
+            {imageSrc && (
+              <div className="lg:col-span-5 h-[380px] sm:h-[420px] rounded-[var(--radius-card)] overflow-hidden border border-white/10 relative group">
+                <Media
+                  src={imageSrc}
+                  alt={imageAlt}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end text-left">
+                  <p className="font-mono text-xs text-accent uppercase tracking-wider">24/7 Response Unit</p>
+                  <p className="font-[family-name:var(--font-heading)] text-lg text-white font-medium mt-1">
+                    High Power Electrical Services Group
+                  </p>
+                </div>
+              </div>
             )}
           </motion.div>
-        )}
-      </div>
-
-      {/* 3D Product Stage with Reflection */}
-      <div className="relative z-0 mt-4 w-full h-[52svh] min-h-[360px] lg:h-[62svh] flex items-center justify-center">
-        <MirrorStage
-          modelSrc={HEADPHONES_URL}
-          glow="#1769ff"
-          tilt={5}
-          swing={35}
-          ariaLabel="3D product turning above a glossy floor mirror reflection"
-          className="h-full w-full"
-        />
-      </div>
+        </div>
+      </TerminalNotch>
     </section>
   );
 }

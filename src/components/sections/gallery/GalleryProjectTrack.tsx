@@ -1,18 +1,20 @@
-import { useRef, type ReactNode } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+"use client";
+
+import { useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import HydraArrowPill from "@/components/kit/HydraArrowPill";
-import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
-import { MotionMedia } from "@/components/kit/Media";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import TerminalReveal from "@/components/kit/TerminalReveal";
+import TerminalNotch from "@/components/kit/TerminalNotch";
+import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Project = { title: string; imageSrc: string; imageAlt?: string; href?: string };
 
 type GalleryProjectTrackProps = {
+  label?: string;
   title?: string;
   items?: Project[];
   hoverLabel?: string;
@@ -21,132 +23,130 @@ type GalleryProjectTrackProps = {
   className?: string;
 };
 
-const TRAVEL = 0.1;
-const SHIFT = (TRAVEL / (1 + 2 * TRAVEL)) * 100;
-const STRIPS = [0, 1, 2, 3];
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
+const pad = (value: number) => String(value).padStart(2, "0");
 
 const DEFAULT_ITEMS: Project[] = [
-  { title: "Maasvlakte Solar Park", imageSrc: px(2800832), imageAlt: "Rows of solar panels in a green field from above" },
-  { title: "Noordzee Wind Cluster", imageSrc: px(1108814), imageAlt: "Wind turbines along a grey coastline" },
-  { title: "Botlek Battery Hall", imageSrc: px(325229), imageAlt: "Long hall of storage cabinets" },
-  { title: "Moerdijk Rooftop Array", imageSrc: px(8853502), imageAlt: "Engineer fitting solar panels on a roof" },
+  {
+    title: "24/7 Emergency Service & Rapid Response Unit",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png?_wi=3",
+    imageAlt: "High Power Electrical Services Group official 24/7 service vehicle",
+    href: "#contact",
+  },
+  {
+    title: "Commercial Lighting Upgrade",
+    imageSrc: "https://img.b2bpic.net/free-photo/crescent-masjid-mountain-marbles-light-tourists_1142-1056.jpg",
+    imageAlt: "crescent masjid mountain marbles light tourists",
+    href: "#contact",
+  },
+  {
+    title: "Industrial Distribution Panel",
+    imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg?_wi=1",
+    imageAlt: "Male electrician working in electrical panel male electrician in overalls",
+    href: "#contact",
+  },
+  {
+    title: "Office Power Infrastructure",
+    imageSrc: "https://img.b2bpic.net/free-photo/low-angle-modern-architectonical-structure-design_122409-28.jpg?_wi=1",
+    imageAlt: "Low angle modern architectonical structure design",
+    href: "#contact",
+  },
+  {
+    title: "Circuit Breaker Retrofit",
+    imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg?_wi=1",
+    imageAlt: "Electrical panel with fuses and contactors closeup",
+    href: "#contact",
+  },
+  {
+    title: "High Voltage Service Panel",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-52856.jpg?_wi=1",
+    imageAlt: "Man an electrical working in a switchboard with fuses uses a tablet",
+    href: "#contact",
+  },
 ];
 
-const Linked = ({ item, className, children }: { item: Project; className: string; children: ReactNode }) =>
-  item.href ? (
-    <a href={item.href} className={className}>
-      {children}
-    </a>
-  ) : (
-    <div className={className}>{children}</div>
-  );
-
-const ProjectCard = ({ item, hoverLabel, drift, reduce }: { item: Project; hoverLabel: string; drift?: MotionValue<string>; reduce: boolean }) => {
-  const kit = useKitMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.25 });
-  const ready = useImageReady(ref, inView);
-  return (
-    <Linked item={item} className="group block w-[82vw] lg:w-[min(44vw,calc((100svh-15rem)*1.6))]">
-      <motion.div
-        ref={ref}
-        initial={reduce ? false : "hidden"}
-        animate={reduce || (inView && ready) ? "shown" : "hidden"}
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)]"
-      >
-        <motion.div
-          variants={{ hidden: { scale: 1.08 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease } } }}
-          className="absolute inset-0"
-        >
-          <MotionMedia
-            src={item.imageSrc}
-            alt={item.imageAlt ?? ""}
-            loading="lazy"
-            decoding="async"
-            style={drift ? { x: drift, left: `${-TRAVEL * 100}%`, width: `${(1 + 2 * TRAVEL) * 100}%` } : undefined}
-            className="absolute inset-y-0 left-0 h-full w-full max-w-none object-cover will-change-transform"
-          />
-        </motion.div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-[1rem] p-[1rem]">
-          <h3 className="min-w-0 text-balance text-[length:var(--text-body)] leading-[1.35] text-white [font-family:var(--font-body)] [letter-spacing:-0.02em] [overflow-wrap:anywhere]">{item.title}</h3>
-          <div className="bg-accent text-accent-foreground opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:opacity-100 group-focus-visible:opacity-100">
-            <p className="whitespace-nowrap px-[0.5rem] py-[0.25rem] text-[length:var(--text-label)] uppercase leading-[1.2] [font-family:var(--font-label)]">
-              {hoverLabel}
-            </p>
-          </div>
-        </div>
-        {!reduce && (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid grid-cols-4">
-            {STRIPS.map((strip) => (
-              <motion.div
-                key={strip}
-                variants={{ hidden: { scaleY: 1 }, shown: { scaleY: 0, transition: { duration: kit.base, ease: kit.easeInOut, delay: strip * 0.07 } } }}
-                className="h-full origin-top bg-background"
-              />
-            ))}
-          </div>
-        )}
-      </motion.div>
-    </Linked>
-  );
-};
-
-const GalleryProjectTrack = ({
-  title = "Recent projects",
+export default function GalleryProjectTrack({
+  label = "Portfolio",
+  title = "Featured Electrical Work",
   items = DEFAULT_ITEMS,
-  hoverLabel = "View project",
-  button = { text: "View all", href: "#projects" },
+  button = { text: "Request Estimate", href: "#contact" },
   ariaLabel,
   className,
-}: GalleryProjectTrackProps) => {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const reduce = Boolean(useReducedMotion());
-  const kit = useKitMotion();
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start end", "end start"] });
-  const drift = useTransform(scrollYProgress, (p) => `${-SHIFT + clamp01(p) * 2 * SHIFT}%`);
-
-  const header = (
-    <div className="ml-[calc(50%-min(100vw-2*var(--gutter),var(--max-w))/2)] flex w-[min(100vw-2*var(--gutter),var(--max-w))] flex-col items-start gap-[1.25rem] lg:flex-row lg:items-end lg:justify-between">
-      <MaskedLineReveal
-        text={title}
-        tag="h2"
-        stagger={0.04}
-        duration={kit.base}
-        className="max-w-[14em] text-balance text-[length:var(--text-h2)] leading-[1.1] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
-      />
-      {button && (
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: "1rem" }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-          className="shrink-0"
-        >
-          <HydraArrowPill text={button.text} href={button.href} tone="deep" />
-        </motion.div>
-      )}
-    </div>
-  );
+}: GalleryProjectTrackProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
 
   return (
-    <section data-scene aria-label={ariaLabel ?? title} className={cn("relative bg-background pb-[var(--section-space)] text-foreground", className)}>
-      <div ref={trackRef}>
-        <HorizontalScrollSection
-          progress={false}
-          compact
-          header={header}
-          trackClassName="items-center gap-[0.5rem] px-[calc((100vw-min(100vw-2*var(--gutter),var(--max-w)))/2)]"
-        >
-          {items.map((item, index) => (
-            <ProjectCard key={index} item={item} hoverLabel={hoverLabel} drift={reduce ? undefined : drift} reduce={reduce} />
-          ))}
-        </HorizontalScrollSection>
+    <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto w-[var(--container)]">
+        {/* Header */}
+        <div className="mx-auto mb-12 flex max-w-[60rem] flex-col items-center gap-3 text-center lg:mb-16">
+          {label && (
+            <div className="flex items-center gap-2">
+              <div aria-hidden="true" className="size-2 rounded-full bg-accent" />
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.18em] text-muted-foreground">{label}</p>
+            </div>
+          )}
+          <TerminalTitleSweep
+            text={title}
+            className="max-w-[18em] text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] font-normal leading-[1] tracking-[-0.04em] text-foreground"
+          />
+          {button && (
+            <div className="mt-4">
+              <a href={button.href} className="btn-primary min-h-[2.75rem] px-6 tracking-[0.125rem]">
+                <p className="btn-label">{button.text}</p>
+              </a>
+            </div>
+          )}
+        </div>
+
+        {/* Grid of Notch Case Items */}
+        <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          {items.map((item, index) => {
+            const Tag = item.href ? "a" : "div";
+            return (
+              <motion.li
+                key={`${index}-${item.title}`}
+                initial={reduce ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1], delay: (index % 3) * 0.1 }}
+                className="min-w-0"
+              >
+                <Tag {...(item.href ? { href: item.href } : {})} className="group flex flex-col h-full">
+                  <TerminalReveal className="w-full">
+                    <TerminalNotch
+                      top={index % 2 === 0 ? { size: 0.5, position: 0.35 } : undefined}
+                      bottom={index % 2 === 1 ? { size: 0.5, position: 0.65 } : undefined}
+                      cornerRadius={12}
+                      className="w-full aspect-[4/3] bg-muted/30 overflow-hidden relative"
+                    >
+                      <Media
+                        src={item.imageSrc}
+                        alt={item.imageAlt || item.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </TerminalNotch>
+                  </TerminalReveal>
+
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-foreground/15 pt-3">
+                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                      <span>{pad(index + 1)}</span> • Electrical
+                    </p>
+                  </div>
+
+                  <div className="mt-2 flex-grow">
+                    <h3 className="inline font-[family-name:var(--font-heading)] text-lg font-normal leading-snug tracking-[-0.02em] text-foreground bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-[0.1em] transition-[background-size] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:bg-[length:100%_1px]">
+                      {item.title}
+                    </h3>
+                  </div>
+                </Tag>
+              </motion.li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
-};
-
-export default GalleryProjectTrack;
+}
