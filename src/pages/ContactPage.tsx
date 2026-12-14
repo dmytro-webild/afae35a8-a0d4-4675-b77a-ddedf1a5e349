@@ -103,7 +103,7 @@ export default function ContactPage() {
           successText="Thank you. We will review your request and reply promptly."
           images={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-architect-looking-white-paper-clipboard_23-2147842933.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-architect-looking-white-paper-clipboard_23-2147842933.jpg?_wi=1",
               imageAlt: "Male architect looking at white paper on clipboard"
             },
             {
