@@ -26,8 +26,8 @@ export default function CommercialPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-16">
           <Reveal variant="fade" className="kit-card rounded-[var(--radius-card)] overflow-hidden border border-border shadow-xs sticky top-28">
             <Media
-              src="https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg"
-              alt="Commercial high voltage electrical distribution panel installation"
+              src="https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-51730.jpg"
+              alt="Man an electrical working in a switchboard with fuses uses a tablet"
               className="w-full h-[480px] object-cover"
             />
           </Reveal>
