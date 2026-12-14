@@ -26,7 +26,7 @@ export default function HomePage() {
             text: "Call Now",
             href: "tel:3057754516"
           }}
-          imageSrc="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg?_wi=2"
           imageAlt="High Power Electric service van equipped for 24/7 emergency response"
           introDelay={0.5}
         />
@@ -45,7 +45,7 @@ export default function HomePage() {
                 "Interior and exterior lighting",
                 "Code compliant installation"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg?_wi=1",
               imageAlt: "Male electrician in uniform working in a switchboard Electricity",
               href: "#contact"
             },
@@ -57,7 +57,7 @@ export default function HomePage() {
                 "Fault location and repair",
                 "Emergency electrical response"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/electrician-adjusts-switchboard-tool-work-cable-connection_169016-68424.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-adjusts-switchboard-tool-work-cable-connection_169016-68424.jpg?_wi=1",
               imageAlt: "Electrician adjusts switchboard tool work cable connection",
               href: "#contact"
             },
@@ -69,7 +69,7 @@ export default function HomePage() {
                 "Commercial and residential",
                 "Permit compliance inspection"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-working-with-drill_23-2149366711.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-working-with-drill_23-2149366711.jpg?_wi=1",
               imageAlt: "Medium shot man working with drill",
               href: "#contact"
             },
@@ -100,7 +100,7 @@ export default function HomePage() {
           items={[
             {
               title: "24/7 Mobile Service Fleet & Emergency Response",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg?_wi=3",
               imageAlt: "High Power Electric service van equipped for 24/7 electrical response",
               href: "#contact"
             },
@@ -112,25 +112,25 @@ export default function HomePage() {
             },
             {
               title: "Industrial Distribution Panel",
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg?_wi=1",
               imageAlt: "Male electrician working in electrical panel male electrician in overalls",
               href: "#contact"
             },
             {
               title: "Office Power Infrastructure",
-              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-modern-architectonical-structure-design_122409-28.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-modern-architectonical-structure-design_122409-28.jpg?_wi=1",
               imageAlt: "Low angle modern architectonical structure design",
               href: "#contact"
             },
             {
               title: "Circuit Breaker Retrofit",
-              imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg?_wi=1",
               imageAlt: "Electrical panel with fuses and contactors closeup",
               href: "#contact"
             },
             {
               title: "High Voltage Service Panel",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-52856.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-working-switchboard-with-fuses-uses-tablet_169016-52856.jpg?_wi=1",
               imageAlt: "Man an electrical working in a switchboard with fuses uses a tablet",
               href: "#contact"
             }
@@ -242,15 +242,15 @@ export default function HomePage() {
           successText="Thank you. We will reply with an estimate."
           images={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg?_wi=4",
               imageAlt: "High Power Electric service van equipped for 24/7 electrical response"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg?_wi=2",
               imageAlt: "Man an electrical technician working in a switchboard with fuses"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66391.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66391.jpg?_wi=2",
               imageAlt: "A male electrician works in a switchboard in overalls against the backdrop of emergency lighting"
             }
           ]}
