@@ -26,8 +26,8 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 my-12 items-stretch">
           <Reveal variant="fade" className="kit-card rounded-[var(--radius-card)] overflow-hidden border border-border shadow-xs">
             <Media
-              src="photo://professional electrician working on electrical panel"
-              alt="Professional electrician at work"
+              src="https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses-installation-connection-electrical-equipment_169016-5087.jpg"
+              alt="Man, an electrical technician working in a switchboard with fuses. Installation and connection of electrical equipment."
               className="w-full h-full min-h-[380px] object-cover object-center"
             />
           </Reveal>
