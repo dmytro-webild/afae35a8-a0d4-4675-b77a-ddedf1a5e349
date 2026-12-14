@@ -10,27 +10,39 @@ export default function Layout() {
           brand="High Power Electric"
           navItems={[
             {
+              name: "Home",
+              href: "/"
+            },
+            {
+              name: "About",
+              href: "/about"
+            },
+            {
               name: "Services",
-              href: "#services"
+              href: "/services"
+            },
+            {
+              name: "Commercial",
+              href: "/commercial-electrical"
+            },
+            {
+              name: "Residential",
+              href: "/residential-electrical"
             },
             {
               name: "Projects",
-              href: "#gallery"
+              href: "/projects"
             },
             {
-              name: "Reviews",
-              href: "#testimonial"
-            },
-            {
-              name: "FAQ",
-              href: "#faq"
+              name: "Contact",
+              href: "/contact"
             }
           ]}
           primaryButton={{
             text: "Request Estimate",
-            href: "#contact"
+            href: "/contact"
           }}
-          introDelay={1.7}
+          introDelay={0.2}
         />
       </header>
       <main className="flex-grow" data-button="solid" data-card="default" data-pattern="none">
@@ -41,56 +53,64 @@ export default function Layout() {
           description="Professional residential and commercial electrical contracting solutions in Miami Lakes and South Florida. License EC13006261."
           primaryButton={{
             text: "Request Estimate",
-            href: "#contact"
+            href: "/contact"
           }}
           columns={[
             {
-              title: "Navigation",
+              title: "Pages",
               links: [
                 {
                   text: "Home",
-                  href: "#hero"
+                  href: "/"
                 },
                 {
-                  text: "Services",
-                  href: "#services"
+                  text: "About Us",
+                  href: "/about"
                 },
                 {
-                  text: "Projects",
-                  href: "#gallery"
+                  text: "Services Overview",
+                  href: "/services"
                 },
                 {
-                  text: "Featured Work",
-                  href: "#cta"
+                  text: "Commercial Electrical",
+                  href: "/commercial-electrical"
                 },
                 {
-                  text: "Testimonials",
-                  href: "#testimonial"
+                  text: "Residential Electrical",
+                  href: "/residential-electrical"
                 },
                 {
-                  text: "FAQ",
-                  href: "#faq"
+                  text: "Project Gallery",
+                  href: "/projects"
                 },
                 {
                   text: "Contact Us",
-                  href: "#contact"
+                  href: "/contact"
                 }
               ]
             },
             {
-              title: "Contact",
+              title: "Contact Info",
               links: [
                 {
                   text: "16818 NW 91st Ct, Miami Lakes, FL 33018",
-                  href: "#contact"
+                  href: "/contact"
                 },
                 {
                   text: "(305) 775-4516",
-                  href: "tel:13006261"
+                  href: "tel:3057754516"
                 },
                 {
                   text: "jcolina@hpowerelectric.com",
                   href: "mailto:jcolina@hpowerelectric.com"
+                },
+                {
+                  text: "Contact: Jesus Colina",
+                  href: "/contact"
+                },
+                {
+                  text: "License: EC13006261",
+                  href: "/about"
                 }
               ]
             }

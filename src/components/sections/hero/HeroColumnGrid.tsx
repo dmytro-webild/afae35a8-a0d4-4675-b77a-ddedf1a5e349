@@ -11,6 +11,7 @@ type HeroColumnGridProps = {
   title?: string;
   description?: string;
   primaryButton?: Cta;
+  secondaryButton?: Cta;
   imageSrc?: string;
   imageAlt?: string;
   scrollHint?: string;
@@ -35,6 +36,7 @@ const HeroColumnGrid = ({
   title = "Clean power for the industry that runs on it",
   description = "We build and run solar, wind and battery infrastructure so industrial sites cut carbon without cutting output.",
   primaryButton = { text: "Start a project", href: "#contact" },
+  secondaryButton,
   imageSrc = "https://images.pexels.com/photos/442589/pexels-photo-442589.jpeg?auto=compress&cs=tinysrgb&w=1600",
   imageAlt = "",
   scrollHint = "",
@@ -116,9 +118,22 @@ const HeroColumnGrid = ({
               {description}
             </motion.p>
           )}
-          {primaryButton && (
-            <motion.div {...rise(introDelay + 0.32)} className="mt-[1.5rem]">
-              <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
+          {(primaryButton || secondaryButton) && (
+            <motion.div {...rise(introDelay + 0.32)} className="mt-[1.5rem] flex flex-wrap items-center justify-center gap-4">
+              {primaryButton && (
+                <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
+              )}
+              {secondaryButton && (
+                <a
+                  href={secondaryButton.href || "tel:3057754516"}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-2.5 font-sans text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                >
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  <span>{secondaryButton.text}</span>
+                </a>
+              )}
             </motion.div>
           )}
         </motion.div>
