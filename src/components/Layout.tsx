@@ -1,10 +1,12 @@
 import { Outlet } from "react-router-dom";
 import NavbarBoxLinks from "@/components/navbars/NavbarBoxLinks";
 import FooterLimeWordmark from "@/components/sections/footer/FooterLimeWordmark";
+import NameWipeLoader from "@/components/showcase/NameWipeLoader";
 
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="solid" data-card="default" data-pattern="none">
+      <NameWipeLoader name="High Power Electric" />
       <header data-webild-section="Header">
         <NavbarBoxLinks
           brand="High Power Electric"

@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import TerminalNotch from "@/components/kit/TerminalNotch";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
-import MirrorStage from "@/components/showcase/MirrorStage";
 import Media from "@/components/kit/Media";
 
 type Cta = { text: string; href?: string };
@@ -24,15 +23,13 @@ type HeroColumnGridProps = {
 
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
-const ATTACHED_MODEL_URL = "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/models/61d18d47-051b-48c6-8b62-1befd5583924.glb";
-
 export default function HeroColumnGrid({
   title = "Powering Projects. Connecting Possibilities.",
   description = "Professional electrical contracting solutions for residential and commercial projects in South Florida. License EC13006261.",
   primaryButton = { text: "Request an Estimate", href: "/contact" },
   secondaryButton = { text: "Call Now", href: "tel:3057754516" },
-  imageSrc = "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png?_wi=2",
-  imageAlt = "High Power Electrical Services Group official 24/7 emergency service van",
+  imageSrc = "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg?_wi=1",
+  imageAlt = "Professional electrician working on high-voltage electrical switchboard panel",
   introDelay = 0.2,
   ariaLabel,
   className = "",
@@ -103,43 +100,45 @@ export default function HeroColumnGrid({
             </motion.div>
           )}
 
-          {/* Media / 3D Model Stage below text */}
+          {/* Electrical Contracting Showcase Media */}
           <motion.div
             initial={reduce ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: EXPO_OUT, delay: introDelay + 0.5 }}
-            className="mt-12 w-full max-w-[64rem] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+            className="mt-12 w-full max-w-[64rem] grid grid-cols-1 md:grid-cols-2 gap-6 items-center"
           >
-            {/* 3D Model */}
-            <div className="lg:col-span-7 h-[380px] sm:h-[420px] rounded-[var(--radius-card)] overflow-hidden bg-white/5 border border-white/10 p-2 shadow-2xl">
-              <MirrorStage
-                modelSrc={ATTACHED_MODEL_URL}
-                glow="#abff02"
-                tilt={4}
-                swing={25}
-                ariaLabel="3D Electrical equipment representation"
-                className="size-full"
+            {/* Primary Electrical Work Photo */}
+            <div className="h-[360px] sm:h-[420px] rounded-[var(--radius-card)] overflow-hidden border border-white/10 relative group shadow-2xl">
+              <Media
+                src={imageSrc}
+                alt={imageAlt}
+                decoding="async"
+                fetchPriority="high"
+                className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end text-left">
+                <p className="font-mono text-xs text-accent uppercase tracking-wider">Master Craftsmanship</p>
+                <p className="font-[family-name:var(--font-heading)] text-lg text-white font-medium mt-1">
+                  Commercial & Residential Electrical Systems
+                </p>
+              </div>
             </div>
 
-            {/* Service Vehicle Photo Frame */}
-            {imageSrc && (
-              <div className="lg:col-span-5 h-[380px] sm:h-[420px] rounded-[var(--radius-card)] overflow-hidden border border-white/10 relative group">
-                <Media
-                  src={imageSrc}
-                  alt={imageAlt}
-                  decoding="async"
-                  fetchPriority="high"
-                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end text-left">
-                  <p className="font-mono text-xs text-accent uppercase tracking-wider">24/7 Response Unit</p>
-                  <p className="font-[family-name:var(--font-heading)] text-lg text-white font-medium mt-1">
-                    High Power Electrical Services Group
-                  </p>
-                </div>
+            {/* Secondary Electrical Work Photo */}
+            <div className="h-[360px] sm:h-[420px] rounded-[var(--radius-card)] overflow-hidden border border-white/10 relative group shadow-2xl">
+              <Media
+                src="https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg?_wi=1"
+                alt="Electrical panel breaker installation with precision wiring and contactors"
+                decoding="async"
+                className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end text-left">
+                <p className="font-mono text-xs text-accent uppercase tracking-wider">Precision Contracting</p>
+                <p className="font-[family-name:var(--font-heading)] text-lg text-white font-medium mt-1">
+                  Main Panel Upgrades & Circuit Troubleshooting
+                </p>
               </div>
-            )}
+            </div>
           </motion.div>
         </div>
       </TerminalNotch>

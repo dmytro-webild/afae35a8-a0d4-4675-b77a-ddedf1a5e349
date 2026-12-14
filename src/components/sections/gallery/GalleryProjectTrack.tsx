@@ -27,9 +27,9 @@ const pad = (value: number) => String(value).padStart(2, "0");
 
 const DEFAULT_ITEMS: Project[] = [
   {
-    title: "24/7 Emergency Service & Rapid Response Unit",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png?_wi=3",
-    imageAlt: "High Power Electrical Services Group official 24/7 service vehicle",
+    title: "Emergency Electrical & Rapid Dispatch",
+    imageSrc: "https://img.b2bpic.net/free-photo/electrician-adjusts-switchboard-tool-work-cable-connection_169016-68424.jpg?_wi=1",
+    imageAlt: "Electrician adjusting switchboard tool and cable connection",
     href: "#contact",
   },
   {
