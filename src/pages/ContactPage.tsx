@@ -103,8 +103,8 @@ export default function ContactPage() {
           successText="Thank you. We will review your request and reply promptly."
           images={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243995996-p9cqqqvr.jpg?_wi=1",
-              imageAlt: "High Power Electric 24/7 service fleet vehicle"
+              imageSrc: "photo://electrician inspecting commercial electrical panel",
+              imageAlt: "Electrician inspecting commercial electrical panel"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg?_wi=1",
