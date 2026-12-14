@@ -4,6 +4,12 @@ import CtaPlusBand from "@/components/sections/statement/CtaPlusBand";
 
 const PROJECTS_LIST = [
   {
+    title: "24/7 Service Fleet & Rapid Response Unit",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg",
+    imageAlt: "High Power Electric service van equipped for emergency electrical response",
+    href: "/contact"
+  },
+  {
     title: "Commercial Architectural Lighting Retrofit",
     imageSrc: "https://img.b2bpic.net/free-photo/exterior-modern-buildings_1127-3168.jpg",
     imageAlt: "Commercial office building exterior illuminated with modern LED lighting",

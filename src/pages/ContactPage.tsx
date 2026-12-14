@@ -103,16 +103,16 @@ export default function ContactPage() {
           successText="Thank you. We will review your request and reply promptly."
           images={[
             {
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg",
+              imageAlt: "High Power Electric 24/7 service fleet vehicle"
+            },
+            {
               imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg",
               imageAlt: "Male electrical technician working in switchboard"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66391.jpg",
               imageAlt: "Electrician at switchboard"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/exterior-modern-buildings_1127-3168.jpg",
-              imageAlt: "Modern building exterior"
             }
           ]}
           sendingText="Sending request..."

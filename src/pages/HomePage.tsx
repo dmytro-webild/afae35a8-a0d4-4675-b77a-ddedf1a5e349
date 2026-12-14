@@ -26,8 +26,8 @@ export default function HomePage() {
             text: "Call Now",
             href: "tel:3057754516"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/exterior-modern-buildings_1127-3168.jpg"
-          imageAlt="commercial office exterior lighting"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg"
+          imageAlt="High Power Electric service van equipped for 24/7 emergency response"
           introDelay={0.5}
         />
       </div>
@@ -99,6 +99,12 @@ export default function HomePage() {
           }}
           items={[
             {
+              title: "24/7 Mobile Service Fleet & Emergency Response",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg",
+              imageAlt: "High Power Electric service van equipped for 24/7 electrical response",
+              href: "#contact"
+            },
+            {
               title: "Commercial Lighting Upgrade",
               imageSrc: "https://img.b2bpic.net/free-photo/crescent-masjid-mountain-marbles-light-tourists_1142-1056.jpg",
               imageAlt: "crescent masjid mountain marbles light tourists",
@@ -120,12 +126,6 @@ export default function HomePage() {
               title: "Circuit Breaker Retrofit",
               imageSrc: "https://img.b2bpic.net/free-photo/electrical-panel-with-fuses-contactors-closeup_169016-52159.jpg",
               imageAlt: "Electrical panel with fuses and contactors closeup",
-              href: "#contact"
-            },
-            {
-              title: "Commercial Facility Systems",
-              imageSrc: "https://img.b2bpic.net/free-photo/glass-skyscraper-against-blue-sky-view-from-bottom_93675-134915.jpg",
-              imageAlt: "Glass skyscraper against blue sky view from bottom",
               href: "#contact"
             },
             {
@@ -242,16 +242,16 @@ export default function HomePage() {
           successText="Thank you. We will reply with an estimate."
           images={[
             {
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg",
+              imageAlt: "High Power Electric service van equipped for 24/7 electrical response"
+            },
+            {
               imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg",
               imageAlt: "Man an electrical technician working in a switchboard with fuses"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66391.jpg",
               imageAlt: "A male electrician works in a switchboard in overalls against the backdrop of emergency lighting"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/mall-america-scenes-cinematic-style_23-2151551198.jpg",
-              imageAlt: "Mall of america scenes in cinematic style"
             }
           ]}
           sendingText="Sending request..."
