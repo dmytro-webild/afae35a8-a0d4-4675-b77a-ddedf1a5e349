@@ -103,16 +103,16 @@ export default function ContactPage() {
           successText="Thank you. We will review your request and reply promptly."
           images={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg?_wi=1",
-              imageAlt: "Male electrician working in an electrical switchboard"
+              imageSrc: "https://img.b2bpic.net/free-photo/male-architect-looking-white-paper-clipboard_23-2147842933.jpg",
+              imageAlt: "Male architect looking at white paper on clipboard"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg?_wi=1",
-              imageAlt: "Male electrical technician working in switchboard"
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-railroad-worker-standing-by-train-freight-car_342744-774.jpg",
+              imageAlt: "Portrait of railroad worker standing by train freight car"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-overalls-against-backdrop-emergency-lighting_169016-66391.jpg?_wi=1",
-              imageAlt: "Electrician at switchboard"
+              imageSrc: "https://img.b2bpic.net/free-photo/mid-adult-manager-car-mechanic-analyzing-data-while-going-trough-reports-auto-repair-shop_637285-7572.jpg",
+              imageAlt: "Mid adult manager and car mechanic analyzing data while going trough reports in auto repair shop"
             }
           ]}
           sendingText="Sending request..."
