@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 type NavItem = { name: string; href: string };
 type Button = { text: string; href: string };
@@ -55,15 +56,14 @@ const NavbarBoxLinks = ({
         className="fixed inset-x-0 top-[1.25rem] z-50 flex justify-center px-[var(--gutter)] lg:top-[2.25rem]"
       >
         <div className="flex w-full max-w-[68rem] items-center justify-between gap-[clamp(0.75rem,1.6vw,1.5rem)] rounded-[var(--radius)] bg-deep/90 p-[0.5rem] pl-[1.25rem] pr-[0.75rem] text-deep-foreground shadow-2xl backdrop-blur-[24px] border border-white/10 lg:p-[0.875rem] lg:pl-[1.5rem]">
-          <a href="/" className="flex min-w-0 shrink-0 items-center gap-[0.75rem]">
-            {logoSrc ? (
-              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2.2rem] w-auto max-w-[13rem] object-contain rounded bg-white/95 px-1.5 py-0.5" />
-            ) : (
-              <p className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold leading-none tracking-[-0.03em]">
-                <span className="text-[#0047AB]">High Power</span>{" "}
-                <span className="text-[#F26522]">Electric</span>
-              </p>
-            )}
+          <a href="/" className="flex min-w-0 shrink-0 items-center gap-[0.75rem]" aria-label={brand}>
+            <div className="flex items-center rounded-md bg-white px-2.5 py-1 shadow-sm border border-white/20 transition-transform duration-300 hover:scale-[1.02]">
+              {logoSrc && logoSrc !== "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797247488822-jluk4y40.jpg" ? (
+                <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2.2rem] w-auto max-w-[13rem] object-contain" />
+              ) : (
+                <BrandLogo className="h-[2.2rem] w-auto max-w-[13rem]" />
+              )}
+            </div>
           </a>
 
           {navItems.length > 0 && (

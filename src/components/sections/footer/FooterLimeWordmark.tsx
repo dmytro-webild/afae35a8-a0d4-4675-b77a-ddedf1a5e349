@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import TerminalNotch from "@/components/kit/TerminalNotch";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -85,7 +86,13 @@ export default function FooterLimeWordmark({
             {/* Left Column: Brand & Description */}
             <div className="flex flex-col items-start gap-6 lg:col-span-5">
               <a href="/" className="flex flex-col items-start gap-3">
-                <img src={logoSrc} alt="High Power Electric Services Group Est. 1991" className="h-[3rem] w-auto object-contain rounded bg-white p-2 shadow-md" />
+                <div className="flex items-center rounded-lg bg-white p-2.5 shadow-md border border-white/20 transition-transform duration-300 hover:scale-[1.02]">
+                  {logoSrc && logoSrc !== "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797247488822-jluk4y40.jpg" ? (
+                    <img src={logoSrc} alt="High Power Electric Services Group Est. 1991" className="h-[2.8rem] w-auto max-w-[16rem] object-contain" />
+                  ) : (
+                    <BrandLogo className="h-[2.8rem] w-auto max-w-[16rem]" />
+                  )}
+                </div>
                 <div>
                   <p className="font-[family-name:var(--font-heading)] text-2xl lg:text-3xl font-extrabold leading-tight tracking-tight text-white">
                     <span className="text-[#0047AB]">High Power</span>{" "}
