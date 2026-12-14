@@ -99,9 +99,9 @@ export default function HomePage() {
           }}
           items={[
             {
-              title: "24/7 Mobile Service Fleet & Emergency Response",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243995996-p9cqqqvr.jpg?_wi=3",
-              imageAlt: "High Power Electric service van equipped for 24/7 electrical response",
+              title: "24/7 Emergency Service & Rapid Response",
+              imageSrc: "https://img.b2bpic.net/free-photo/electrician-reviews-tablet-schematics-by-switchgear-digital-maintenance_169016-70964.jpg",
+              imageAlt: "Electrician reviews tablet schematics by switchgear digital maintenance",
               href: "#contact"
             },
             {
@@ -242,8 +242,8 @@ export default function HomePage() {
           successText="Thank you. We will reply with an estimate."
           images={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243995996-p9cqqqvr.jpg?_wi=4",
-              imageAlt: "High Power Electric service van equipped for 24/7 electrical response"
+              imageSrc: "https://img.b2bpic.net/free-photo/male-construction-worker-overalls-male-electrician-overalls_169016-66756.jpg",
+              imageAlt: "Male construction worker in overalls Male electrician in overalls"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-24224.jpg?_wi=2",

@@ -4,9 +4,9 @@ import CtaPlusBand from "@/components/sections/statement/CtaPlusBand";
 
 const PROJECTS_LIST = [
   {
-    title: "24/7 Service Fleet & Rapid Response Unit",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243995996-p9cqqqvr.jpg?_wi=5",
-    imageAlt: "High Power Electric service van equipped for emergency electrical response",
+    title: "24/7 Emergency Service & Rapid Response",
+    imageSrc: "https://img.b2bpic.net/free-photo/woman-electrician-uses-tablet-near-switchboard-digital-diagnostics_169016-71250.jpg",
+    imageAlt: "Woman electrician uses tablet near a switchboard digital diagnostics",
     href: "/contact"
   },
   {
