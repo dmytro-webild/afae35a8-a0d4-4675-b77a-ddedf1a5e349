@@ -27,7 +27,7 @@ type ContactColumnWindowProps = {
 };
 
 const defaults: Photo[] = [
-  { imageSrc: "https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797244252466-x3oq0pu4.png?_wi=4", imageAlt: "High Power Electrical Services Group official 24/7 service van" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-uniform-working-switchboard-electricity_169016-67983.jpg?_wi=2", imageAlt: "Electrician working on electrical switchboard" },
   { imageSrc: "https://img.b2bpic.net/free-photo/electrician-overalls-focused-work-switchboard-with-fuses-using-tablet_169016-66531.jpg", imageAlt: "Electrician in overalls focused on work in switchboard with fuses using tablet" },
   { imageSrc: "https://img.b2bpic.net/free-photo/male-electrician-works-switchboard-using-electrical-connection-cable_169016-53617.jpg", imageAlt: "A male electrician works in a switchboard using an electrical connection cable" }
 ];
