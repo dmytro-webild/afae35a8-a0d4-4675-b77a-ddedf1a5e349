@@ -84,8 +84,8 @@ export default function FooterLimeWordmark({
             {/* Left Column: Brand & Description */}
             <div className="flex flex-col items-start gap-6 lg:col-span-5">
               <a href="/" className="flex flex-col items-start gap-3">
-                <div className="flex items-center rounded-lg bg-white p-2.5 shadow-md border border-white/20 transition-transform duration-300 hover:scale-[1.02]">
-                  <BrandLogo className="h-[2.8rem] w-auto max-w-[16rem]" />
+                <div className="flex items-center rounded-lg overflow-hidden transition-transform duration-300 hover:scale-[1.02]">
+                  <BrandLogo className="h-[3.2rem] lg:h-[3.8rem] w-auto max-w-[18rem]" />
                 </div>
                 <div>
                   <p className="font-[family-name:var(--font-heading)] text-2xl lg:text-3xl font-extrabold leading-tight tracking-tight text-white">
