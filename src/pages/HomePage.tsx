@@ -26,8 +26,8 @@ export default function HomePage() {
             text: "Call Now",
             href: "tel:3057754516"
           }}
-          imageSrc="https://storage.googleapis.com/webild/users/user_3NIjr7f6ow6R1mwczvLPjnCo4mM/uploaded-1797243661561-w6gw058u.jpg?_wi=2"
-          imageAlt="High Power Electric service van equipped for 24/7 emergency response"
+          imageSrc="https://img.b2bpic.net/free-photo/male-electrician-working-electrical-panel-male-electrician-overalls_169016-67091.jpg"
+          imageAlt="Professional electrician performing high-voltage electrical installation"
           introDelay={0.5}
         />
       </div>
