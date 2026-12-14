@@ -5,8 +5,8 @@ import CtaPlusBand from "@/components/sections/statement/CtaPlusBand";
 const PROJECTS_LIST = [
   {
     title: "24/7 Emergency Service & Rapid Response",
-    imageSrc: "photo://electrician testing electrical equipment",
-    imageAlt: "Electrician performing emergency electrical repair",
+    imageSrc: "https://img.b2bpic.net/free-photo/woman-electrician-uses-tablet-near-switchboard-digital-diagnostics_169016-71250.jpg",
+    imageAlt: "Woman electrician uses tablet near a switchboard digital diagnostics",
     href: "/contact"
   },
   {
